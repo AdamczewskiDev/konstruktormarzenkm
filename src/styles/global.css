@@ -53,7 +53,7 @@ a:hover { text-decoration-color: var(--gold-dark); }
   display: inline-block; font: 600 0.8rem/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--gold-text); margin-bottom: 1rem;
 }
-.section--dark .eyebrow, .hero .eyebrow { color: var(--gold); }
+.section--dark .eyebrow, .hero .eyebrow, .page-hero .eyebrow { color: var(--gold); }
 .lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 62ch; }
 .section--dark .lead { color: #d6d3cc; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
