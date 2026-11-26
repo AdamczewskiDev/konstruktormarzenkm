@@ -1,0 +1,50 @@
+# Panel publikacji Karola: https://konstruktormarzenkm.pl/admin/
+# TODO przed startem: uzupełnić repo i base_url (patrz site/README.md → „Uruchomienie”).
+backend:
+  name: github
+  repo: OWNER/konstruktormarzenkm   # TODO: właściwe repozytorium GitHub
+  branch: main
+  base_url: https://km-cms-auth.OWNER.workers.dev   # TODO: adres Workera OAuth (sveltia-cms-auth)
+  commit_messages:
+    create: 'Nowa aktualność: {{slug}}'
+    update: 'Zmiana aktualności: {{slug}}'
+    delete: 'Usunięcie aktualności: {{slug}}'
+
+site_url: https://konstruktormarzenkm.pl
+display_url: https://konstruktormarzenkm.pl
+logo_url: /favicon.svg
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: aktualnosci
+    label: Aktualności
+    label_singular: Aktualność
+    description: Wpisy widoczne na stronie w dziale „Aktualności”. Wystarczy tytuł, data, zdjęcie i tekst.
+    folder: src/content/aktualnosci
+    path: '{{slug}}/index'
+    media_folder: ''
+    public_folder: ''
+    create: true
+    delete: true
+    slug: '{{title}}'
+    summary: '{{date | date("DD.MM.YYYY")}} – {{title}}'
+    sortable_fields: [date, title]
+    preview_path: '{{year}}/{{month}}/{{day}}/{{slug}}/'
+    preview_path_date_field: date
+    fields:
+      - { name: title, label: Tytuł, widget: string }
+      - { name: date, label: Data, widget: datetime, time_format: false, format: 'YYYY-MM-DD', default: '{{now}}' }
+      - { name: image, label: Zdjęcie główne, widget: image, required: false, hint: 'Zdjęcie na górze wpisu i na liście aktualności.' }
+      - { name: image_alt, label: Opis zdjęcia (dla niewidomych), widget: string, required: false, hint: 'Jedno zdanie: co jest na zdjęciu. Można pominąć.' }
+      - { name: body, label: Treść, widget: markdown, buttons: [bold, italic, link, heading-two, bulleted-list], hint: 'Tekst wpisu. Emotki i pogrubienia działają.' }
+      - name: gallery
+        label: Więcej zdjęć (galeria)
+        label_singular: zdjęcie
+        widget: list
+        required: false
+        field: { name: photo, label: Zdjęcie, widget: image }
+        hint: 'Opcjonalnie: dodaj więcej zdjęć z wydarzenia. Pokażą się pod tekstem.'
+      - { name: draft, label: Szkic (nie publikuj jeszcze), widget: boolean, default: false, required: false }

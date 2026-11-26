@@ -1,0 +1,139 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { getPosts } from '../lib/posts';
+import { site, stats, testimonials, mailto } from '../data/site';
+import portrait from '../assets/strony/o-mnie/79f4b14db6ac98169851d3f52-scaled.jpg';
+import workshop from '../assets/strony/warsztaty-i-projekty-edukacyjne/karol-02-scaled.jpg';
+import kids from '../assets/strony/warsztaty-i-projekty-edukacyjne/640145352_122121925965005115_4081159911199246289_n.jpg';
+import stage from '../assets/strony/teatr-jednego-karola/498311705_1279254367536834_508742345250430666_n.jpg';
+
+const latest = (await getPosts()).slice(0, 3);
+---
+
+<Base title={site.name}>
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div class="hero__text">
+        <span class="eyebrow">Konstruktor Marzeń KM · Karol Mazurek</span>
+        <h1>Warsztaty i zajęcia teatralne, które budują odwagę i wspólnotę</h1>
+        <p class="lead">
+          Instruktor teatralny, reżyser i aktor. Prowadzę warsztaty dla domów kultury, szkół, klubów seniora
+          i ośrodków wsparcia — na Lubelszczyźnie i w całej Polsce.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--gold" href={mailto('Zapytanie o warsztaty teatralne')}>Zapytaj o warsztaty</a>
+          <a class="btn btn--outline" href="/warsztaty-i-projekty-edukacyjne/">Zobacz ofertę warsztatów</a>
+        </div>
+        <p class="hero__phone">lub zadzwoń: <a href={site.phoneHref}>{site.phone}</a></p>
+      </div>
+      <div class="hero__img">
+        <Image src={portrait} alt="Karol Mazurek – instruktor teatralny i reżyser" width={560} widths={[320, 480, 560]} sizes="(max-width: 860px) 80vw, 460px" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+    <ul class="wrap stats" aria-label="W liczbach">
+      {stats.map((s) => <li><strong>{s.value}</strong><span>{s.label}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Oferta</span>
+      <h2>Czego szukasz?</h2>
+      <div class="paths">
+        <a class="path path--main" href="/warsztaty-i-projekty-edukacyjne/">
+          <Image src={workshop} alt="" width={720} widths={[400, 720]} sizes="(max-width: 860px) 100vw, 560px" />
+          <div class="path__body">
+            <span class="path__tag">Dla instytucji i organizatorów</span>
+            <h3>Warsztaty i projekty edukacyjne</h3>
+            <p>Dla domów kultury, szkół, klubów seniora, ośrodków wsparcia i festiwali. Program dopasowany do wieku i potrzeb grupy — od zajęć integracyjnych po warsztat aktorski.</p>
+            <span class="path__more">Poznaj warsztaty →</span>
+          </div>
+        </a>
+        <a class="path" href="/zajecia-teatralne/">
+          <Image src={kids} alt="" width={480} widths={[400, 480]} sizes="(max-width: 860px) 100vw, 360px" />
+          <div class="path__body">
+            <span class="path__tag">Dla rodziców i uczestników</span>
+            <h3>Zajęcia teatralne</h3>
+            <p>Sześć grup teatralnych: dzieci, młodzież, seniorzy i osoby z niepełnosprawnościami. Sprawdź terminy i zapisy.</p>
+            <span class="path__more">Grupy i terminy →</span>
+          </div>
+        </a>
+        <a class="path" href="/teatr-jednego-karola/">
+          <Image src={stage} alt="" width={480} widths={[400, 480]} sizes="(max-width: 860px) 100vw, 360px" />
+          <div class="path__body">
+            <span class="path__tag">Dla organizatorów wydarzeń</span>
+            <h3>Spektakle – Teatr Jednego Karola</h3>
+            <p>Autorskie monodramy „Czy warto…?” i „Kawa w Locie” — kameralne, osobiste opowieści.</p>
+            <span class="path__more">O spektaklach →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Aktualności</span>
+          <h2>Co słychać na scenie</h2>
+        </div>
+        <a class="btn btn--outline" href="/aktualnosci/">Wszystkie aktualności</a>
+      </div>
+      <div class="grid grid--3">
+        {latest.map((post) => <NewsCard post={post} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Opinie</span>
+      <h2>Co mówią o mojej pracy</h2>
+      <div class="grid grid--3 quotes">
+        {testimonials.map((t) => <blockquote>{t}</blockquote>)}
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA />
+</Base>
+
+<style>
+  .hero { background: var(--black); color: var(--white); padding-top: clamp(40px, 6vw, 72px); }
+  .hero__inner { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); }
+  .hero .lead { color: #d6d3cc; }
+  .hero__phone { margin-top: 1rem; color: #bdbab2; }
+  .hero__phone a { color: var(--gold); font-weight: 600; }
+  .hero__img { position: relative; }
+  .hero__img::before { content: ''; position: absolute; inset: 24px -16px -16px 24px; border: 2px solid var(--gold); border-radius: var(--radius); }
+  .hero__img img { position: relative; border-radius: var(--radius); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+  .stats { list-style: none; padding: 40px 0 48px; margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; border-top: 1px solid #2d2f38; }
+  .stats li { display: grid; gap: 2px; }
+  .stats strong { font: 700 clamp(1.8rem, 3.5vw, 2.6rem)/1 var(--font-head); color: var(--gold); }
+  .stats span { color: #cfccc4; font-size: .95rem; }
+  @media (max-width: 860px) {
+    .hero__inner { grid-template-columns: 1fr; }
+    .hero__img { max-width: 420px; margin: 8px auto 0; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .paths { display: grid; gap: 24px; grid-template-columns: 1.3fr 1fr 1fr; margin-top: 8px; }
+  .path { background: var(--white); border-radius: var(--radius); overflow: hidden; text-decoration: none; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform .2s; }
+  .path:hover { transform: translateY(-4px); }
+  .path img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .path__body { padding: 22px 24px 28px; display: flex; flex-direction: column; flex: 1; }
+  .path__body p { color: var(--muted); }
+  .path__tag { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--gold-text); margin-bottom: 8px; }
+  .path__more { margin-top: auto; font-weight: 600; }
+  .path--main { border: 3px solid var(--gold); }
+  .path--main .path__more { color: var(--black); background: var(--gold); align-self: flex-start; padding: .6em 1.2em; border-radius: 999px; }
+  @media (max-width: 960px) { .paths { grid-template-columns: 1fr; } .path img { aspect-ratio: 16 / 9; } }
+
+  .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+  .quotes blockquote { margin: 0; background: var(--white); border-radius: var(--radius); padding: 28px; font-family: var(--font-head); font-size: 1.08rem; line-height: 1.6; border-top: 4px solid var(--gold); box-shadow: var(--shadow); }
+</style>

@@ -1,0 +1,217 @@
+---
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import logoWhite from '../assets/brand/logo-alt.png';
+import { site, nav, mailto } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+}
+const { title, description = site.description, image, type = 'website' } = Astro.props;
+const fullTitle = title === site.name ? `${site.name} – Karol Mazurek, warsztaty i zajęcia teatralne` : `${title} – ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  description: site.description,
+  url: site.url,
+  telephone: '+48663351091',
+  email: site.email,
+  founder: { '@type': 'Person', name: site.person, jobTitle: 'Instruktor teatralny, reżyser, aktor' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    postalCode: site.address.postal,
+    addressLocality: site.address.city,
+    addressRegion: 'lubelskie',
+    addressCountry: 'PL',
+  },
+  areaServed: [{ '@type': 'AdministrativeArea', name: 'województwo lubelskie' }, { '@type': 'Country', name: 'Polska' }],
+  sameAs: site.social.map((s) => s.href),
+};
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#21232e" />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a href="/" class="brand" aria-label={`${site.name} – strona główna`}>
+          <Image src={logo} alt="" width={170} loading="eager" />
+        </a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="menu">
+          <span class="menu-toggle__bars" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+        <nav id="menu" class="menu" aria-label="Główna nawigacja">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+          <a class="btn btn--gold menu__cta" href="/kontakt/">Kontakt</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="tresc">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__grid">
+        <div>
+          <Image src={logoWhite} alt={site.name} width={200} />
+          <p class="site-footer__claim">Warsztaty i zajęcia teatralne, monodramy.<br />Lubelszczyzna i cała Polska.</p>
+        </div>
+        <div>
+          <h2 class="site-footer__h">Kontakt</h2>
+          <p>
+            <a href={site.phoneHref}>tel. {site.phone}</a><br />
+            <small>{site.phoneHours}</small><br />
+            <a href={mailto('Zapytanie ze strony')}>{site.email}</a>
+          </p>
+          <p>{site.address.street}, {site.address.postal} {site.address.city}</p>
+        </div>
+        <div>
+          <h2 class="site-footer__h">Na skróty</h2>
+          <ul class="site-footer__links">
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            <li><a href="/polityka-prywatnosci/">Polityka prywatności</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__h">Obserwuj</h2>
+          <ul class="site-footer__links">
+            {site.social.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.name}<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a></li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="wrap site-footer__bottom">© {new Date().getFullYear()} {site.name} – {site.person}</div>
+    </footer>
+
+    <dialog class="lightbox" aria-label="Podgląd zdjęcia">
+      <img alt="" />
+      <button class="lightbox__btn lightbox__close" aria-label="Zamknij">✕</button>
+      <button class="lightbox__btn lightbox__prev" aria-label="Poprzednie zdjęcie">‹</button>
+      <button class="lightbox__btn lightbox__next" aria-label="Następne zdjęcie">›</button>
+    </dialog>
+
+    <script>
+      // Menu mobilne
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+      toggle.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!open));
+        document.body.classList.toggle('menu-open', !open);
+      });
+
+      // Lightbox dla siatek zdjęć (.photo-grid a)
+      const dlg = document.querySelector<HTMLDialogElement>('.lightbox')!;
+      const big = dlg.querySelector('img')!;
+      let items: HTMLAnchorElement[] = [];
+      let i = 0;
+      const show = (n: number) => {
+        i = (n + items.length) % items.length;
+        big.src = items[i].href;
+        big.alt = items[i].querySelector('img')?.alt ?? '';
+      };
+      document.addEventListener('click', (e) => {
+        const a = (e.target as Element).closest<HTMLAnchorElement>('.photo-grid a');
+        if (!a) return;
+        e.preventDefault();
+        items = [...a.closest('.photo-grid')!.querySelectorAll<HTMLAnchorElement>('a')];
+        show(items.indexOf(a));
+        dlg.showModal();
+      });
+      dlg.querySelector('.lightbox__close')!.addEventListener('click', () => dlg.close());
+      dlg.querySelector('.lightbox__prev')!.addEventListener('click', () => show(i - 1));
+      dlg.querySelector('.lightbox__next')!.addEventListener('click', () => show(i + 1));
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') show(i - 1);
+        if (e.key === 'ArrowRight') show(i + 1);
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--gold); color: var(--black); padding: 8px 14px; border-radius: 6px; }
+  .skip:focus { left: 8px; }
+
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
+  .brand img { width: 150px; height: auto; }
+  .menu ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(10px, 1.6vw, 26px); }
+  .menu { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
+  .menu a:not(.btn) { text-decoration: none; font-weight: 500; font-size: 0.98rem; padding: 6px 0; border-bottom: 2px solid transparent; }
+  .menu a:not(.btn):hover, .menu a[aria-current] { border-color: var(--gold); }
+  .menu__cta { padding: 0.6em 1.2em; }
+  .menu-toggle { display: none; }
+
+  @media (max-width: 960px) {
+    .menu-toggle {
+      display: inline-flex; align-items: center; gap: 10px; background: none; border: 1px solid var(--line);
+      border-radius: 999px; padding: 8px 14px; font: 500 0.95rem var(--font-body); color: var(--ink); cursor: pointer;
+    }
+    .menu-toggle__bars, .menu-toggle__bars::before, .menu-toggle__bars::after {
+      display: block; width: 18px; height: 2px; background: currentColor; position: relative; content: ''; transition: transform .2s;
+    }
+    .menu-toggle__bars::before { position: absolute; top: -6px; }
+    .menu-toggle__bars::after { position: absolute; top: 6px; }
+    .menu {
+      display: none; position: absolute; inset: 72px 0 auto 0; background: var(--white); flex-direction: column;
+      align-items: stretch; padding: 12px var(--gutter) 24px; border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+    }
+    :global(body.menu-open) .menu { display: flex; }
+    .menu ul { flex-direction: column; gap: 0; }
+    .menu a:not(.btn) { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
+    .menu__cta { margin-top: 16px; }
+  }
+
+  .site-footer { background: var(--black); color: #cfccc4; padding: 64px 0 24px; font-size: 0.95rem; }
+  .site-footer a { color: var(--white); }
+  .site-footer__grid { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .site-footer__h { font: 600 0.8rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .site-footer__links { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .site-footer__claim { margin-top: 16px; }
+  .site-footer__bottom { border-top: 1px solid #2d2f38; margin-top: 40px; padding-top: 20px; font-size: 0.85rem; }
+
+  .lightbox { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
+  .lightbox::backdrop { background: rgb(0 0 0 / 0.92); }
+  .lightbox[open] { display: grid; place-items: center; }
+  .lightbox img { max-width: 92vw; max-height: 86vh; object-fit: contain; border-radius: 6px; }
+  .lightbox__btn { position: fixed; background: rgb(255 255 255 / 0.12); color: #fff; border: 0; width: 52px; height: 52px; border-radius: 50%; font-size: 1.8rem; cursor: pointer; }
+  .lightbox__close { top: 16px; right: 16px; font-size: 1.3rem; }
+  .lightbox__prev { left: 12px; top: 50%; }
+  .lightbox__next { right: 12px; top: 50%; }
+</style>

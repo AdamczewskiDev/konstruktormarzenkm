@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import { testimonials, mailto } from '../data/site';
+
+const photos = Object.values(
+  import.meta.glob<{ default: ImageMetadata }>('../assets/strony/warsztaty-i-projekty-edukacyjne/*.jpg', { eager: true }),
+).map((m) => m.default);
+import lead from '../assets/strony/warsztaty-i-projekty-edukacyjne/karol-06-scaled.jpg';
+
+const audiences = ['dzieci', 'młodzież', 'dorośli', 'seniorzy', 'osoby z niepełnosprawnościami'];
+const places = [
+  'szkoły, domy kultury, kluby seniora, ośrodki wsparcia',
+  'festiwale, przeglądy artystyczne i wydarzenia edukacyjne',
+  'projekty kulturalne, integracyjne i rozwojowe',
+];
+const skills = ['świadomość ciała i ruchu', 'improwizacja', 'interpretacja tekstu', 'budowanie postaci', 'praca z przestrzenią sceniczną', 'elementy teatru formy'];
+---
+
+<Base title="Warsztaty teatralne dla instytucji" description="Warsztaty teatralne dla domów kultury, szkół, klubów seniora i ośrodków wsparcia. Program dopasowany do wieku i potrzeb grupy. Lubelszczyzna i cała Polska.">
+  <PageHero
+    eyebrow="Dla instytucji i organizatorów"
+    title="Warsztaty i projekty edukacyjne"
+    lead="Teatr to nie tylko scena — to przede wszystkim ludzie, emocje i wspólna podróż w świat wyobraźni. Prowadzę warsztaty, które rozwijają kreatywność, pewność siebie i umiejętność pracy w grupie."
+  >
+    <div class="btn-row">
+      <a class="btn btn--gold" href={mailto('Zapytanie o warsztaty teatralne')}>Zapytaj o termin</a>
+      <a class="btn btn--outline" href="#jak-zamowic">Jak zamówić warsztat</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap facts">
+      <div class="fact">
+        <h2 class="fact__h">Dla kogo</h2>
+        <ul class="chips">{audiences.map((a) => <li>{a}</li>)}</ul>
+      </div>
+      <div class="fact">
+        <h2 class="fact__h">Gdzie</h2>
+        <ul>{places.map((p) => <li>{p}</li>)}</ul>
+      </div>
+      <div class="fact">
+        <h2 class="fact__h">Format</h2>
+        <p>Każdy warsztat dopasowuję indywidualnie do wieku i potrzeb uczestników — od lekkich zajęć integracyjnych po porządny warsztat aktorski.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Jak pracujemy</span>
+        <h2>Uczymy się mówić sobą</h2>
+        <p>Podczas zajęć uczestnicy poznają:</p>
+        <ul class="ticks">{skills.map((s) => <li>{s}</li>)}</ul>
+        <p>Poprzez ćwiczenia aktorskie, elementy teatru formy, ruchu i emocji odkrywamy, jak tworzyć prawdziwe historie i jak odnaleźć radość z bycia na scenie.</p>
+        <p>Warsztaty prowadzę w duchu otwartości, współpracy i wzajemnego zaufania. Każde spotkanie to także wspólne tworzenie: małego spektaklu, etiudy, performansu czy artystycznego eksperymentu.</p>
+      </div>
+      <Image src={lead} alt="Karol Mazurek podczas warsztatów teatralnych" width={620} widths={[400, 620]} sizes="(max-width: 860px) 100vw, 520px" class="split__img" />
+    </div>
+  </section>
+
+  <section class="section" id="jak-zamowic">
+    <div class="wrap">
+      <span class="eyebrow">Krok po kroku</span>
+      <h2>Jak zamówić warsztat</h2>
+      <ol class="steps">
+        <li><strong>Zadzwoń lub napisz</strong><span>Opisz grupę: wiek uczestników, liczbę osób, miejsce i proponowany termin.</span></li>
+        <li><strong>Ustalamy program</strong><span>Dopasowuję temat, czas trwania i formę zajęć do potrzeb Twojej instytucji lub wydarzenia.</span></li>
+        <li><strong>Spotykamy się na sali</strong><span>Przyjeżdżam i prowadzę warsztat — na Lubelszczyźnie i w całej Polsce.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <span class="eyebrow">Z warsztatów</span>
+      <h2>Zdjęcia z zajęć</h2>
+      <PhotoGrid photos={photos} alt="Warsztaty teatralne" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Opinie i rekomendacje</span>
+      <h2>Co mówią współpracownicy</h2>
+      <div class="grid grid--3 quotes">{testimonials.map((t) => <blockquote>{t}</blockquote>)}</div>
+    </div>
+  </section>
+
+  <ContactCTA />
+</Base>
+
+<style>
+  .facts { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .fact { background: var(--white); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); border-top: 4px solid var(--gold); }
+  .fact__h { font-size: 1.35rem; }
+  .fact ul { padding-left: 1.1em; margin: 0; }
+  .chips { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { background: var(--cream); border: 1px solid var(--sand); padding: 6px 14px; border-radius: 999px; font-size: .95rem; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .split__img { border-radius: var(--radius); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } .split__img { aspect-ratio: 4 / 3; } }
+  .ticks { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 16px; }
+  .ticks li::before { content: '✦ '; color: var(--gold-dark); }
+  .steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .steps li { counter-increment: s; background: var(--white); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); display: grid; gap: 6px; }
+  .steps li::before { content: counter(s); font: 700 2.2rem/1 var(--font-head); color: var(--gold-dark); }
+  .steps strong { font-size: 1.15rem; }
+  .steps span { color: var(--muted); }
+  .quotes blockquote { margin: 0; background: var(--white); border-radius: var(--radius); padding: 28px; font-family: var(--font-head); font-size: 1.05rem; line-height: 1.6; border-top: 4px solid var(--gold); box-shadow: var(--shadow); }
+</style>

@@ -1,0 +1,18 @@
+---
+interface Props { eyebrow?: string; title: string; lead?: string }
+const { eyebrow, title, lead } = Astro.props;
+---
+<section class="page-hero">
+  <div class="wrap">
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .page-hero { background: var(--ink); color: var(--white); padding-block: clamp(48px, 7vw, 88px); position: relative; overflow: hidden; }
+  .page-hero::after { content: ''; position: absolute; right: -80px; top: -80px; width: 280px; height: 280px; border: 2px solid rgb(242 188 27 / .25); transform: rotate(45deg); }
+  .page-hero .lead { color: #d6d3cc; }
+  h1 { max-width: 22ch; }
+</style>

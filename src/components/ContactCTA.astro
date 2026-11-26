@@ -1,0 +1,45 @@
+---
+// Główne wezwanie do działania (PRD FR-1/FR-3): zapytanie o współpracę przez telefon lub e-mail.
+import { site, mailto } from '../data/site';
+interface Props { title?: string; text?: string; subject?: string; id?: string }
+const {
+  title = 'Porozmawiajmy o warsztatach dla Twojej grupy',
+  text = 'Zadzwoń lub napisz — powiedz, dla kogo ma być warsztat (wiek, liczba osób), gdzie i kiedy. Dopasuję program do Waszych potrzeb.',
+  subject = 'Zapytanie o warsztaty teatralne',
+  id,
+} = Astro.props;
+---
+<section class="cta section--dark" id={id}>
+  <div class="wrap cta__inner">
+    <div>
+      <span class="eyebrow">Współpraca</span>
+      <h2>{title}</h2>
+      <p class="lead">{text}</p>
+    </div>
+    <div class="cta__actions">
+      <a class="cta__big" href={site.phoneHref}>
+        <span class="cta__label">Zadzwoń</span>
+        <span class="cta__value">{site.phone}</span>
+        <span class="cta__hint">{site.phoneHours}</span>
+      </a>
+      <a class="cta__big" href={mailto(subject)}>
+        <span class="cta__label">Napisz e-mail</span>
+        <span class="cta__value cta__value--mail">{site.email}</span>
+      </a>
+    </div>
+  </div>
+</section>
+<style>
+  .cta { padding-block: clamp(56px, 8vw, 96px); background: radial-gradient(ellipse at 90% 0%, #3a3320 0%, var(--ink) 55%); }
+  .cta__inner { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: center; }
+  .cta__actions { display: grid; gap: 14px; }
+  .cta__big {
+    display: grid; gap: 2px; text-decoration: none; padding: 20px 24px; border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.06); border: 1px solid rgb(242 188 27 / 0.35); transition: background .15s, border-color .15s;
+  }
+  .cta__big:hover { background: rgb(242 188 27 / 0.12); border-color: var(--gold); }
+  .cta__label { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: var(--gold); font-weight: 600; }
+  .cta__value { font: 700 clamp(1.4rem, 3vw, 1.9rem)/1.25 var(--font-head); color: var(--white); }
+  .cta__value--mail { font-size: clamp(1.05rem, 2.4vw, 1.35rem); overflow-wrap: anywhere; }
+  .cta__hint { font-size: .9rem; color: #bdbab2; }
+</style>

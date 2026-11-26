@@ -1,0 +1,31 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { getPosts } from '../../lib/posts';
+
+export const getStaticPaths = (async ({ paginate }) => paginate(await getPosts(), { pageSize: 12 })) satisfies GetStaticPaths;
+const { page } = Astro.props as { page: Page<CollectionEntry<'aktualnosci'>> };
+---
+
+<Base title={page.currentPage > 1 ? `Aktualności – strona ${page.currentPage}` : 'Aktualności'} description="Aktualności z działalności Karola Mazurka: premiery, festiwale, warsztaty i wydarzenia grup teatralnych.">
+  <PageHero eyebrow="Aktualności" title="Co słychać na scenie" lead="Premiery, festiwale, warsztaty i codzienność grup teatralnych." />
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid--3">{page.data.map((post) => <NewsCard post={post} headingLevel="h2" />)}</div>
+      {page.lastPage > 1 && (
+        <nav class="pager" aria-label="Strony aktualności">
+          {page.url.prev ? <a class="btn btn--outline" href={page.url.prev}>← Nowsze</a> : <span />}
+          <span>Strona {page.currentPage} z {page.lastPage}</span>
+          {page.url.next ? <a class="btn btn--outline" href={page.url.next}>Starsze →</a> : <span />}
+        </nav>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; flex-wrap: wrap; }
+</style>

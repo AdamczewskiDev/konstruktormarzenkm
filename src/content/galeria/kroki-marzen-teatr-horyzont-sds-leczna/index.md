@@ -1,0 +1,52 @@
+---
+title: "„Kroki Marzeń” – Teatr Horyzont, ŚDS Łęczna"
+order: 1
+photos:
+  - ./img_2296-scaled.jpg
+  - ./img_2297-scaled.jpg
+  - ./img_2298-scaled.jpg
+  - ./img_2299-scaled.jpg
+  - ./img_2300-scaled.jpg
+  - ./img_2301-scaled.jpg
+  - ./img_2302-scaled.jpg
+  - ./img_2303-scaled.jpg
+  - ./img_2304-scaled.jpg
+  - ./img_2305-scaled.jpg
+  - ./img_2306-scaled.jpg
+  - ./img_2307-scaled.jpg
+  - ./img_2308-scaled.jpg
+  - ./img_2309-scaled.jpg
+  - ./img_2310-scaled.jpg
+  - ./img_2311-scaled.jpg
+  - ./img_2312-scaled.jpg
+  - ./img_2313-scaled.jpg
+  - ./img_2314-scaled.jpg
+  - ./img_2315-scaled.jpg
+  - ./img_2316-scaled.jpg
+  - ./img_2317-scaled.jpg
+  - ./img_2318-scaled.jpg
+  - ./img_2319-scaled.jpg
+  - ./img_2321-scaled.jpg
+  - ./img_2322-scaled.jpg
+  - ./img_2323-scaled.jpg
+  - ./img_2324-scaled.jpg
+  - ./img_2325-scaled.jpg
+  - ./img_2326-scaled.jpg
+  - ./img_2327-scaled.jpg
+  - ./img_2328-scaled.jpg
+  - ./img_2329-scaled.jpg
+  - ./img_2330-scaled.jpg
+  - ./img_2331-scaled.jpg
+  - ./img_2332-scaled.jpg
+  - ./img_2333-scaled.jpg
+  - ./img_2334-scaled.jpg
+  - ./img_2335-scaled.jpg
+  - ./img_2336-scaled.jpg
+  - ./img_2337-scaled.jpg
+  - ./img_2338-scaled.jpg
+  - ./img_2339-scaled.jpg
+  - ./img_2340-scaled.jpg
+  - ./img_2341-scaled.jpg
+  - ./img_2342-scaled.jpg
+  - ./img_2343-scaled.jpg
+---

@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+const albums = (await getCollection('galeria')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Galeria" description="Galeria zdjęć ze spektakli, premier, prób i festiwali grup teatralnych prowadzonych przez Karola Mazurka.">
+  <PageHero eyebrow="Galeria / multimedia" title="Teatr zapisany w kadrze" lead="Zdjęcia z prób, premier, festiwali oraz projektów — świadectwo pasji, wspólnej pracy i energii, jaka rodzi się na scenie.">
+    <nav aria-label="Albumy" class="albums-nav">
+      <ul>{albums.map((a) => <li><a href={`#${a.id}`}>{a.data.title}</a></li>)}</ul>
+    </nav>
+  </PageHero>
+  {albums.map((a, i) => (
+    <section class:list={['section', { 'section--white': i % 2 === 1 }]} id={a.id}>
+      <div class="wrap">
+        <h2>{a.data.title}</h2>
+        <p class="count">{a.data.photos.length} zdjęć</p>
+        <PhotoGrid photos={a.data.photos} alt={a.data.title} />
+      </div>
+    </section>
+  ))}
+  <ContactCTA />
+</Base>
+
+<style>
+  .albums-nav ul { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .albums-nav a { display: inline-block; padding: 6px 14px; border: 1px solid rgb(242 188 27 / .5); border-radius: 999px; color: var(--white); text-decoration: none; font-size: .9rem; }
+  .albums-nav a:hover { background: rgb(242 188 27 / .15); }
+  .count { color: var(--muted); margin-top: -8px; }
+</style>

@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { postUrl, formatDate } from '../lib/posts';
+interface Props { post: CollectionEntry<'aktualnosci'>; headingLevel?: 'h2' | 'h3' }
+const { post, headingLevel: H = 'h3' } = Astro.props;
+const cover = post.data.image ?? post.data.gallery[0];
+---
+<article class="card news-card">
+  {cover && <Image src={cover} alt={post.data.image_alt ?? ''} width={600} widths={[400, 600]} sizes="(max-width: 700px) 100vw, 380px" />}
+  <div class="card__body">
+    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+    <H class="news-card__title"><a href={postUrl(post)}>{post.data.title}</a></H>
+  </div>
+</article>
+<style>
+  .news-card { position: relative; transition: transform .2s; }
+  .news-card:hover { transform: translateY(-3px); }
+  time { font-size: .85rem; color: var(--gold-text); font-weight: 600; }
+  .news-card__title { font-size: 1.2rem; margin: 0; }
+  .news-card__title a { text-decoration: none; }
+  .news-card__title a::after { content: ''; position: absolute; inset: 0; } /* cała karta klikalna */
+</style>

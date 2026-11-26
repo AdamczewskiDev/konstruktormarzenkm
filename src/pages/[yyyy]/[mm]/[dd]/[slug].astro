@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import ContactCTA from '../../../../components/ContactCTA.astro';
+import PhotoGrid from '../../../../components/PhotoGrid.astro';
+import NewsCard from '../../../../components/NewsCard.astro';
+import { getPosts, postParts, formatDate } from '../../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: postParts(post), props: { post, more: posts.filter((_, j) => j !== i).slice(0, 3) } }));
+}
+const { post, more } = Astro.props;
+const { Content } = await render(post);
+const { title, date, image, image_alt, gallery } = post.data;
+const excerpt = (post.body ?? '').replace(/!\[[^\]]*\]\([^)]*\)|[*_#>`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 155);
+// zdjęcie główne nie powtarza się w galerii
+const photos = image ? gallery.filter((g) => g.src !== image.src) : gallery;
+---
+
+<Base title={title} description={excerpt} type="article" image={image?.src}>
+  <article>
+    <header class="post-head">
+      <div class="narrow">
+        <a class="back" href="/aktualnosci/">← Aktualności</a>
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        <h1>{title}</h1>
+      </div>
+    </header>
+    {image && (
+      <div class="narrow cover">
+        <Image src={image} alt={image_alt ?? title} width={1100} widths={[480, 800, 1100]} sizes="(max-width: 800px) 100vw, 760px" loading="eager" fetchpriority="high" />
+      </div>
+    )}
+    <div class="narrow prose post-body"><Content /></div>
+    {photos.length > 0 && (
+      <section class="narrow post-gallery" aria-labelledby="galeria-h">
+        <h2 id="galeria-h">Galeria</h2>
+        <PhotoGrid photos={photos} alt={title} />
+      </section>
+    )}
+  </article>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <h2>Zobacz także</h2>
+      <div class="grid grid--3">{more.map((p) => <NewsCard post={p} />)}</div>
+    </div>
+  </section>
+  <ContactCTA />
+</Base>
+
+<style>
+  .post-head { background: var(--ink); color: var(--white); padding: clamp(40px, 6vw, 72px) 0 clamp(80px, 10vw, 120px); }
+  .back { color: #cfccc4; text-decoration: none; display: inline-block; margin-bottom: 18px; }
+  .back:hover { color: var(--gold); }
+  time { display: block; color: var(--gold); font-weight: 600; margin-bottom: 10px; }
+  h1 { font-size: clamp(1.8rem, 4.2vw, 2.8rem); }
+  .cover { margin-top: clamp(-100px, -8vw, -60px); }
+  .cover img { border-radius: var(--radius); box-shadow: var(--shadow); width: 100%; }
+  .post-body { padding-block: 40px 16px; }
+  .post-gallery { padding-bottom: 64px; }
+</style>

@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+const photos = Object.values(
+  import.meta.glob<{ default: ImageMetadata }>('../assets/strony/teatr-jednego-karola/*.jpg', { eager: true }),
+).map((m) => m.default);
+const shows = [
+  {
+    title: '„Czy warto…?”',
+    year: '2022',
+    text: 'Pierwszy autorski monodram, zrealizowany we współpracy z Arkadiuszem Ziętkiem.',
+  },
+  {
+    title: '„Kawa w Locie”',
+    year: '2024',
+    text: 'Bardzo osobista opowieść o przodkach, korzeniach i pamięci — historia rodziny z Lublina, o lotnictwie, kawie i modzie, pełna pasji, tajemnic i życiowych dylematów. Reżyseria: Arkadiusz Ziętek.',
+  },
+];
+---
+
+<Base title="Teatr Jednego Karola – monodramy" description="Teatr Jednego Karola: autorskie monodramy Karola Mazurka „Czy warto…?” i „Kawa w Locie”. Zaproś spektakl na festiwal, przegląd lub wydarzenie kulturalne.">
+  <PageHero
+    eyebrow="Spektakle"
+    title="Teatr Jednego Karola"
+    lead="Autorski projekt stworzony z potrzeby mówienia własnym głosem. Monodramy osobiste — głębokie, intymne opowieści, które pozwalają na bezpośredni kontakt z widzem."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid--2">
+        {shows.map((s) => (
+          <article class="show">
+            <span class="show__year">{s.year}</span>
+            <h2>{s.title}</h2>
+            <p>{s.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="lead note">
+        Choć Teatr Jednego Karola koncentruje się na formie jednoosobowej, nie działam w pojedynkę. Do współpracy zapraszam
+        autorów, muzyków, reżyserów i kompozytorów — razem tworzymy spektakle, które poruszają ważne tematy i na długo zapadają w pamięć.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <span class="eyebrow">Ze sceny</span>
+      <h2>Zdjęcia ze spektakli</h2>
+      <PhotoGrid photos={photos} alt="Teatr Jednego Karola" />
+    </div>
+  </section>
+
+  <ContactCTA
+    title="Zaproś spektakl na swoje wydarzenie"
+    text="Festiwal, przegląd teatralny, wydarzenie w domu kultury? Napisz lub zadzwoń — ustalimy termin i warunki pokazu."
+    subject="Zaproszenie spektaklu – Teatr Jednego Karola"
+  />
+</Base>
+
+<style>
+  .show { background: var(--white); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); border-top: 4px solid var(--gold); }
+  .show__year { font-weight: 600; color: var(--gold-text); letter-spacing: .1em; }
+  .note { margin-top: 40px; }
+</style>

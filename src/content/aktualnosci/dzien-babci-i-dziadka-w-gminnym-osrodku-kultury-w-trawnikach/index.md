@@ -1,0 +1,28 @@
+---
+title: "Dzień Babci i Dziadka w Gminnym Ośrodku Kultury w Trawnikach"
+date: 2026-01-27
+image: ./622196617_1754759345885516_965461978867639184_n-1536x1062.jpg
+wp_url: "https://konstruktormarzenkm.pl/2026/01/27/dzien-babci-i-dziadka-w-gminnym-osrodku-kultury-w-trawnikach/"
+gallery:
+  - ./619898730_1754760909218693_1221994246666383277_n-1536x1026.jpg
+  - ./619917634_1754759835885467_8562697595637544700_n-1536x1132.jpg
+  - ./619922204_1754759155885535_6897091014324248675_n-1536x1026.jpg
+  - ./619943669_1754758779218906_6731711555677098775_n-1536x1026.jpg
+  - ./619964715_1754759602552157_1902588340125310999_n-1536x1445.jpg
+  - ./619982827_1754758615885589_5622556486077526117_n-1536x1139.jpg
+  - ./620103107_1754759045885546_2225478840565009_n-1536x1026.jpg
+  - ./621748065_1754760245885426_8083980328211826189_n-1536x1130.jpg
+  - ./621752342_1754760882552029_8385065714574659860_n-1536x1318.jpg
+  - ./621799788_1754759312552186_2288871171993881295_n-1536x939.jpg
+  - ./621801848_1754760302552087_6837642752356544488_n-1536x1026.jpg
+  - ./621805035_1754759132552204_387614293245309123_n-1536x1026.jpg
+  - ./621824115_1754759182552199_124916716211253247_n-1536x891.jpg
+  - ./622196617_1754759345885516_965461978867639184_n-1536x1062-1.jpg
+  - ./619828602_1754760169218767_2156782937229214236_n-1536x1027.jpg
+---
+
+Seniorzy z Teatru Retro z Klub Seniora + w Milejowie zabrali publiczność w sentymentalną podróż spektaklem **„Wspomnienia z taśmy szpulowej”** z okazji Dnia Babci i Dziadka w dniu 23.01.2026 r.
+
+W Gminny Ośrodek Kultury w Trawnikach sala wypełniła się seniorami, całymi rodzinami i wspólną energią kilku pokoleń. Było wzruszenie, śmiech i powrót do chwil, które wciąż grają w sercu jak stara, dobra melodia z taśmy.
+
+Dziękujemy za zaproszenie, ciepłe przyjęcie spektaklu i tak liczne przybycie. To dla nas dowód, że wspomnienia naprawdę łączą pokolenia.

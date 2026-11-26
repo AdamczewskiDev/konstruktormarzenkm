@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import photo from '../assets/strony/o-mnie/karol-11-scaled.jpg';
+const docs = Object.entries(
+  import.meta.glob<{ default: ImageMetadata }>('../assets/strony/o-mnie/camscanner-*.jpg', { eager: true }),
+).sort(([a], [b]) => a.localeCompare(b)).map(([, m]) => m.default);
+---
+
+<Base title="O mnie – Karol Mazurek" description="Karol Mazurek – aktor, instruktor teatralny i reżyser. Ponad 150 spektakli, 30 premier, laureat Lubelskich Wyróżnień Kulturalnych „Żurawie” 2025. Prowadzi 6 grup teatralnych na Lubelszczyźnie.">
+  <PageHero eyebrow="Karol Mazurek" title="O mnie" lead="Aktor amator, instruktor teatralny, reżyser i twórca autorskich spektakli. Od ponad 12 lat nieprzerwanie na scenie." />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <p>Nazywam się Karol Mazurek – jestem aktorem amatorem, instruktorem teatralnym, reżyserem i twórcą autorskich spektakli. Od dziecka jestem związany z teatrem, a od ponad 12 lat nieprzerwanie działam na scenie. Teatr to dla mnie nie tylko pasja, ale sposób na poznawanie ludzi, odkrywanie emocji i opowiadanie historii, które poruszają i inspirują.</p>
+        <p>Od 10 lat jestem aktorem Teatru „PUK PUK”, z którym przejechałem całą Polskę, biorąc udział w licznych festiwalach teatralnych oraz zdobywając nagrody o zasięgu ogólnopolskim i międzynarodowym. Współpracowałem z wieloma zespołami teatralnymi, m.in. Teatrem „Imperialny”, „Fatum”, „Bez Maski”, Świdnicką Grupą Teatralną „Teatr Drogi”, Teatrem „KTO TAM?”, „Legendarni”, a wcześniej także „Aplauz”, „Lalki i Formy” oraz „Iskierki”.</p>
+        <p>Na swoim koncie mam ponad 150 zagranych spektakli, w tym 30 premier i 15 ról gościnnych. Występowałem m.in. w spektaklu „Zapach Czasu” Krakowskiego Teatru KTO w reżyserii Jerzego Zonia podczas Festiwalu ULICA na krakowskim rynku, a także w przedstawieniu „Granice Wojny” w reż. Oleny Jurkiewicz. Podczas Lubelskiej Nocy Kultury 2023 zagrałem w spektaklu „Ulica” w reż. Arkadiusza Ziętka, a także zrealizowałem dwa autorskie monodramy: „Czy warto…?” (2022) oraz „Kawa w Locie” (2024).</p>
+      </div>
+      <Image src={photo} alt="Karol Mazurek" width={560} widths={[400, 560]} sizes="(max-width: 860px) 100vw, 480px" class="split__img" />
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="narrow prose">
+      <h2>Działalność instruktorska</h2>
+      <p>Od kilku lat z pasją prowadzę zajęcia teatralne i tworzę własne grupy artystyczne. Obecnie kieruję teatrami: „Horyzont” w Środowiskowym Domu Samopomocy w Łęcznej, „Retro” w Klubie Senior+ w Milejowie, „Odlot” w Centrum Kultury w Łęcznej, „Gagatki” w Gminnym Ośrodku Kultury w Milejowie, „Za Kulisami” w Centrum Kultury Gminy Mełgiew oraz „Echo” w Dziennym Domu Pomocy w Jastkowie. Każda z tych grup ma swój charakter, energię i styl pracy, ale wszystkie łączy potrzeba tworzenia, odkrywania siebie i przeżywania teatru razem.</p>
+      <p>Z zespołami regularnie wyjeżdżam na festiwale i przeglądy teatralne, gdzie prezentujemy autorskie spektakle i zdobywamy wyróżnienia. W pracy z grupą stawiam na autentyczność, improwizację, budowanie relacji i odwagę sceniczną. Wierzę, że teatr nie polega na „graniu roli”, lecz na szczerym byciu na scenie — w prawdzie, emocji i wzajemnym zaufaniu.</p>
+      <p>Aktywnie uczestniczę w życiu teatralnym regionu. Trzykrotnie byłem członkiem młodzieżowego jury festiwali „RELACJE” w Stalowej Woli oraz „ZWIERCIADŁA” w Lublinie, trzykrotnie zasiadałem w Radzie Konsultantów Przeglądu Amatorskich Teatrów Dorosłych „JakoTaki” w Lublinie. Regularnie zasiadam w komisjach konkursów recytatorskich, teatralnych i artystycznych.</p>
+      <h2>Nagrody i wyróżnienia</h2>
+      <ul>
+        <li>Lubelskie Wyróżnienia Kulturalne „Żurawie” 2025 — laureat w kategorii „Słowo”</li>
+        <li>Dyplom Uznania Prezydenta Miasta Lublin za działalność artystyczną (2022)</li>
+        <li>Nagroda Burmistrza Miasta Świdnik za wybitne osiągnięcia w dziedzinie kultury</li>
+      </ul>
+      <p>Od lat współpracuję z Międzynarodowym Festiwalem Teatrów Młodzieżowych „Kalejdoskop” w Europejskim Ośrodku Praktyk Teatralnych „Gardzienice”.</p>
+      <p>Oprócz teatru jestem wokalistą — wraz z rodziną tworzę formację „Mazureczki Band”. Przez lata śpiewałem także w Świdnik Gospel Choir, z którym wystąpiłem m.in. na Stadionie Narodowym w Warszawie.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Dorobek</span>
+      <h2>Certyfikaty i dokumenty</h2>
+      <p class="lead">Dyplomy, podziękowania i certyfikaty zebrane przez lata działalności artystycznej i instruktorskiej.</p>
+      <PhotoGrid photos={docs} alt="Dyplom lub certyfikat" />
+    </div>
+  </section>
+
+  <ContactCTA />
+</Base>
+
+<style>
+  .split { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+  .split__img { border-radius: var(--radius); width: 100%; aspect-ratio: 4 / 5; object-fit: cover; position: sticky; top: 100px; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } .split__img { position: static; } }
+</style>

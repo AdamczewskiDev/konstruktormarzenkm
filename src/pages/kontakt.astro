@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, mailto } from '../data/site';
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.address.street}, ${site.address.postal} ${site.address.city}`)}`;
+const topics = [
+  { label: 'Warsztaty dla instytucji', subject: 'Zapytanie o warsztaty teatralne' },
+  { label: 'Zajęcia dla dziecka', subject: 'Pytanie o zajęcia teatralne' },
+  { label: 'Zaproszenie spektaklu', subject: 'Zaproszenie spektaklu – Teatr Jednego Karola' },
+  { label: 'Inna współpraca', subject: 'Propozycja współpracy' },
+];
+---
+
+<Base title="Kontakt" description={`Kontakt z Karolem Mazurkiem: tel. ${site.phone}, ${site.email}. Warsztaty teatralne, zajęcia, spektakle i współpraca artystyczna.`}>
+  <PageHero
+    eyebrow="Kontakt"
+    title="Porozmawiajmy"
+    lead="Masz pytania o zajęcia teatralne, współpracę artystyczną albo chcesz zaprosić mnie i moje grupy na festiwal czy wydarzenie? Z przyjemnością odpowiem."
+  />
+
+  <section class="section">
+    <div class="wrap contact">
+      <div class="contact__main">
+        <a class="big" href={site.phoneHref}>
+          <span class="big__label">Telefon</span>
+          <span class="big__value">{site.phone}</span>
+          <span class="big__hint">{site.phoneHours}</span>
+        </a>
+        <a class="big" href={mailto('Zapytanie ze strony')}>
+          <span class="big__label">E-mail</span>
+          <span class="big__value big__value--mail">{site.email}</span>
+        </a>
+        <div class="topics">
+          <h2>W jakiej sprawie piszesz?</h2>
+          <p>Kliknij temat — otworzy się nowa wiadomość z gotowym tytułem.</p>
+          <ul>{topics.map((t) => <li><a class="btn btn--outline" href={mailto(t.subject)}>{t.label}</a></li>)}</ul>
+        </div>
+      </div>
+      <aside class="contact__side">
+        <h2>{site.name} – {site.person}</h2>
+        <p>{site.address.street}<br />{site.address.postal} {site.address.city}<br /><a href={mapUrl} rel="noopener" target="_blank">Pokaż na mapie<span class="visually-hidden"> (Google Maps, nowa karta)</span></a></p>
+        <h3>Znajdziesz mnie również</h3>
+        <ul class="plain">{site.social.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.name}</a></li>)}</ul>
+        <h3>Dane rejestrowe</h3>
+        <p>NIP: {site.nip}<br />REGON: {site.regon}<br />{site.bank}</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: start; }
+  @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
+  .contact__main { display: grid; gap: 16px; }
+  .big { display: grid; gap: 2px; text-decoration: none; background: var(--white); border-radius: var(--radius); padding: 24px 28px; box-shadow: var(--shadow); border-left: 5px solid var(--gold); }
+  .big:hover { background: #fffbef; }
+  .big__label { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; color: var(--gold-text); }
+  .big__value { font: 700 clamp(1.6rem, 4vw, 2.3rem)/1.2 var(--font-head); }
+  .big__value--mail { font-size: clamp(1.1rem, 3vw, 1.5rem); overflow-wrap: anywhere; }
+  .big__hint { color: var(--muted); }
+  .topics { margin-top: 16px; }
+  .topics h2 { font-size: 1.4rem; }
+  .topics ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .contact__side { background: var(--white); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+  .contact__side h2 { font-size: 1.3rem; }
+  .contact__side h3 { font-size: 1.05rem; margin-top: 1.4em; }
+  .plain { list-style: none; padding: 0; margin: 0; }
+</style>

@@ -1,0 +1,9 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+const { frontmatter } = Astro.props;
+---
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <PageHero title={frontmatter.title} />
+  <section class="section"><div class="narrow prose"><slot /></div></section>
+</Base>
