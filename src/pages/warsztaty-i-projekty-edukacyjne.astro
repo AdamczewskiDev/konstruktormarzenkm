@@ -9,7 +9,7 @@ import { testimonials, mailto } from '../data/site';
 const photos = Object.values(
   import.meta.glob<{ default: ImageMetadata }>('../assets/strony/warsztaty-i-projekty-edukacyjne/*.jpg', { eager: true }),
 ).map((m) => m.default);
-import lead from '../assets/strony/warsztaty-i-projekty-edukacyjne/karol-06-scaled.jpg';
+import lead from '../assets/strony/o-mnie/79f4b14db6ac98169851d3f52-scaled.jpg';
 
 const audiences = ['dzieci', 'młodzież', 'dorośli', 'seniorzy', 'osoby z niepełnosprawnościami'];
 const places = [
@@ -87,7 +87,7 @@ const skills = ['świadomość ciała i ruchu', 'improwizacja', 'interpretacja t
     <div class="wrap">
       <span class="eyebrow">Opinie i rekomendacje</span>
       <h2>Co mówią współpracownicy</h2>
-      <div class="grid grid--3 quotes">{testimonials.map((t) => <blockquote>{t}</blockquote>)}</div>
+      <div class="grid grid--3 quotes">{testimonials.map((t) => <figure><blockquote>{t.text}</blockquote>{t.author && <figcaption>— {t.author}</figcaption>}</figure>)}</div>
     </div>
   </section>
 
@@ -111,5 +111,7 @@ const skills = ['świadomość ciała i ruchu', 'improwizacja', 'interpretacja t
   .steps li::before { content: counter(s); font: 700 2.2rem/1 var(--font-head); color: var(--gold-dark); }
   .steps strong { font-size: 1.15rem; }
   .steps span { color: var(--muted); }
-  .quotes blockquote { margin: 0; background: var(--white); border-radius: var(--radius); padding: 28px; font-family: var(--font-head); font-size: 1.05rem; line-height: 1.6; border-top: 4px solid var(--gold); box-shadow: var(--shadow); }
+  .quotes figure { margin: 0; background: var(--white); border-radius: var(--radius); padding: 28px; border-top: 4px solid var(--gold); box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .quotes blockquote { margin: 0; font-family: var(--font-head); font-size: 1.05rem; line-height: 1.6; }
+  .quotes figcaption { margin-top: auto; padding-top: 16px; font-weight: 600; color: var(--gold-text); }
 </style>

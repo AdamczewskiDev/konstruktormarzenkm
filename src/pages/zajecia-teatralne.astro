@@ -3,12 +3,25 @@ import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactCTA from '../components/ContactCTA.astro';
+import { Image } from 'astro:assets';
 import { groups, site } from '../data/site';
+import gagatki from '../content/galeria/uciekam-od-ziemskich-obowiazkow-teatr-gagatki-gok-milejow/736290107_1468692468627095_4105928279086398517_n.jpg';
+import zaKulisami from '../content/galeria/musical-wehikul-czasu-teatr-za-kulisami-centrum-kultury-gmin/650367256_1422019426636465_833788034712699987_n.jpg';
+import retro from '../content/galeria/szuflady-pelne-marzen-teatr-retro-klub-senior-w-milejowie/736396593_1469490628547279_172585401750126934_n.jpg';
+import horyzont from '../content/galeria/kroki-marzen-teatr-horyzont-sds-leczna/img_2299-scaled.jpg';
+
+// Zdjęcia grup (ze spektakli w galerii). Grupa bez zdjęcia wyświetla się bez niego.
+const photos: Record<string, ImageMetadata> = {
+  'Teatr „Gagatki”': gagatki,
+  'Teatr „Za Kulisami”': zaKulisami,
+  'Teatr „Retro”': retro,
+  'Teatr „Horyzont”': horyzont,
+};
 const openGroups = groups.filter((g) => g.open);
 const closedGroups = groups.filter((g) => !g.open);
 ---
 
-<Base title="Zajęcia teatralne dla dzieci, młodzieży i seniorów" description="Grupy teatralne Karola Mazurka w Łęcznej, Milejowie, Mełgwi i Jastkowie: zajęcia dla dzieci od 6 lat, młodzieży, seniorów i osób z niepełnosprawnościami. Terminy i zapisy.">
+<Base title="Zajęcia teatralne dla dzieci, młodzieży i seniorów" description="Grupy teatralne Karola Mazurka w Łęcznej, Milejowie, Mełgwi i Jastkowie: zajęcia dla dzieci od 7 lat, młodzieży, seniorów i osób z niepełnosprawnościami. Terminy i zapisy.">
   <PageHero
     eyebrow="Dla rodziców i uczestników"
     title="Zajęcia teatralne"
@@ -23,6 +36,7 @@ const closedGroups = groups.filter((g) => !g.open);
       <div class="grid grid--3 groups">
         {openGroups.map((g) => (
           <article class="group group--open">
+            {photos[g.name] && <Image src={photos[g.name]} alt={`${g.name} na scenie`} width={480} widths={[360, 480]} sizes="(max-width: 700px) 100vw, 380px" class="group__img" />}
             <h3>{g.name}</h3>
             <p class="group__place">{g.place}</p>
             <dl>
@@ -44,6 +58,7 @@ const closedGroups = groups.filter((g) => !g.open);
       <div class="grid grid--3 groups">
         {closedGroups.map((g) => (
           <article class="group">
+            {photos[g.name] && <Image src={photos[g.name]} alt={`${g.name} na scenie`} width={480} widths={[360, 480]} sizes="(max-width: 700px) 100vw, 380px" class="group__img" />}
             <h3>{g.name}</h3>
             <p class="group__place">{g.place}</p>
             <dl>
@@ -51,6 +66,7 @@ const closedGroups = groups.filter((g) => !g.open);
               <dt>Kiedy</dt><dd>{g.when}</dd>
               <dt>Udział</dt><dd>{g.signup}</dd>
             </dl>
+            {g.note && <p class="group__note">{g.note}</p>}
           </article>
         ))}
       </div>
@@ -70,6 +86,8 @@ const closedGroups = groups.filter((g) => !g.open);
   .section--white .group { background: var(--cream); box-shadow: none; }
   .group--open { border-left-color: var(--gold); }
   .group h3 { margin-bottom: 2px; }
+  .group__img { display: block; width: calc(100% + 52px); max-width: none; margin: -26px -26px 20px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
+  .group__note { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--sand); color: var(--muted); font-size: .93rem; font-style: italic; }
   .group__place { color: var(--muted); font-size: .95rem; }
   dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: .97rem; }
   dt { font-weight: 600; color: var(--gold-text); }

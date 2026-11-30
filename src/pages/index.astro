@@ -4,14 +4,18 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import NewsCard from '../components/NewsCard.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
 import { getPosts } from '../lib/posts';
 import { site, stats, testimonials, mailto } from '../data/site';
-import portrait from '../assets/strony/o-mnie/79f4b14db6ac98169851d3f52-scaled.jpg';
+import portrait from '../assets/strony/warsztaty-i-projekty-edukacyjne/karol-06-scaled.jpg';
 import workshop from '../assets/strony/warsztaty-i-projekty-edukacyjne/karol-02-scaled.jpg';
 import kids from '../assets/strony/warsztaty-i-projekty-edukacyjne/640145352_122121925965005115_4081159911199246289_n.jpg';
 import stage from '../assets/strony/teatr-jednego-karola/498311705_1279254367536834_508742345250430666_n.jpg';
 
 const latest = (await getPosts()).slice(0, 3);
+const docs = Object.entries(
+  import.meta.glob<{ default: ImageMetadata }>('../assets/strony/o-mnie/camscanner-*.jpg', { eager: true }),
+).sort(([a], [b]) => a.localeCompare(b)).map(([, m]) => m.default);
 ---
 
 <Base title={site.name}>
@@ -92,10 +96,18 @@ const latest = (await getPosts()).slice(0, 3);
 
   <section class="section">
     <div class="wrap">
+      <span class="eyebrow">Dorobek</span>
+      <h2>Certyfikaty i dyplomy</h2>
+      <PhotoGrid photos={docs} alt="Dyplom lub certyfikat" whole />
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
       <span class="eyebrow">Opinie</span>
       <h2>Co mówią o mojej pracy</h2>
       <div class="grid grid--3 quotes">
-        {testimonials.map((t) => <blockquote>{t}</blockquote>)}
+        {testimonials.map((t) => <figure><blockquote>{t.text}</blockquote>{t.author && <figcaption>— {t.author}</figcaption>}</figure>)}
       </div>
     </div>
   </section>
@@ -136,5 +148,8 @@ const latest = (await getPosts()).slice(0, 3);
   @media (max-width: 960px) { .paths { grid-template-columns: 1fr; } .path img { aspect-ratio: 16 / 9; } }
 
   .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
-  .quotes blockquote { margin: 0; background: var(--white); border-radius: var(--radius); padding: 28px; font-family: var(--font-head); font-size: 1.08rem; line-height: 1.6; border-top: 4px solid var(--gold); box-shadow: var(--shadow); }
+  .quotes figure { margin: 0; background: var(--white); border-radius: var(--radius); padding: 28px; border-top: 4px solid var(--gold); box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .section--white .quotes figure { background: var(--cream); box-shadow: none; }
+  .quotes blockquote { margin: 0; font-family: var(--font-head); font-size: 1.08rem; line-height: 1.6; }
+  .quotes figcaption { margin-top: auto; padding-top: 16px; font-weight: 600; color: var(--gold-text); }
 </style>

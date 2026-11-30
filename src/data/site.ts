@@ -33,7 +33,7 @@ export const nav = [
 ];
 
 // Grupy teatralne — źródło: /zajecia-teatralne/ (stan na 2026-11-26, 6 grup).
-export const groups = [
+export const groups: { name: string; place: string; who: string; when: string; signup: string; open: boolean; note?: string }[] = [
   {
     name: 'Teatr „Odlot”',
     place: 'Centrum Kultury w Łęcznej',
@@ -45,7 +45,7 @@ export const groups = [
   {
     name: 'Teatr „Gagatki”',
     place: 'Gminny Ośrodek Kultury w Milejowie',
-    who: 'dzieci',
+    who: 'dzieci 7–13 lat',
     when: 'środy, 16:00–18:00 (Sala Kinowa GOK)',
     signup: 'Zapisy przez GOK w Milejowie.',
     open: true,
@@ -53,8 +53,8 @@ export const groups = [
   {
     name: 'Teatr „Za Kulisami”',
     place: 'Centrum Kultury Gminy Mełgiew',
-    who: 'grupa młodsza 6–9 lat, grupa starsza 10–13 lat',
-    when: 'czwartki: 6–9 lat 16:30–17:30, 10–13 lat 17:40–19:10',
+    who: 'dzieci 10–13 lat',
+    when: 'czwartki, 17:40–19:10',
     signup: 'Zapisy przez Centrum Kultury Gminy Mełgiew.',
     open: true,
   },
@@ -80,14 +80,15 @@ export const groups = [
     who: 'seniorzy',
     when: 'wtorki, 11:00–13:00',
     signup: 'Dla uczestników DDP w Jastkowie.',
+    note: 'Grupa funkcjonowała od września 2025 r. do października 2026 r.',
     open: false,
   },
 ];
 
-export const testimonials = [
-  '„Karol jest osobą twórczą, kreatywną i odpowiedzialną. Doskonale rozumie zasady reżyserii oraz posiada obszerną wiedzę na temat realizacji projektów teatralnych. Wyróżnia się kulturą osobistą, zaangażowaniem i profesjonalnym podejściem do pracy z grupami artystycznymi.”',
-  '„Monodram „Kawa w Locie” to nie tylko historia o lotnictwie, kawie i modzie – to poruszająca opowieść o rodzinie z Lublina, pełna pasji, tajemnic i życiowych dylematów. Karol Mazurek po mistrzowsku przeniósł nas w świat wzlotów i upadków.”',
-  '„Artysta młodego pokolenia, który swoją wrażliwością i sceniczną dojrzałością potrafi poruszyć każdego widza.”',
+export const testimonials: { text: string; author?: string }[] = [
+  { text: '„Karol jest osobą twórczą, kreatywną i odpowiedzialną. Doskonale rozumie zasady reżyserii oraz posiada obszerną wiedzę na temat realizacji projektów teatralnych. Wyróżnia się kulturą osobistą, zaangażowaniem i profesjonalnym podejściem do pracy z grupami artystycznymi.”', author: 'Katarzyna Marjasiewicz' },
+  { text: '„Monodram „Kawa w Locie” to nie tylko historia o lotnictwie, kawie i modzie – to poruszająca opowieść o rodzinie z Lublina, pełna pasji, tajemnic i życiowych dylematów. Karol Mazurek po mistrzowsku przeniósł nas w świat wzlotów i upadków.”', author: 'Agata Flisiak' },
+  { text: '„Artysta młodego pokolenia, który swoją wrażliwością i sceniczną dojrzałością potrafi poruszyć każdego widza.”' },
 ];
 
 export const stats = [

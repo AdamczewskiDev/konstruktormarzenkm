@@ -94,5 +94,8 @@ a:hover { text-decoration-color: var(--gold-dark); }
 .photo-grid a { display: block; border-radius: 10px; overflow: hidden; }
 .photo-grid img { aspect-ratio: 1; object-fit: cover; width: 100%; transition: transform .3s; }
 .photo-grid a:hover img { transform: scale(1.04); }
+.photo-grid--whole a { background: var(--white); box-shadow: var(--shadow); }
+.photo-grid--whole img { object-fit: contain; padding: 8px; }
+.photo-grid--whole a:hover img { transform: none; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

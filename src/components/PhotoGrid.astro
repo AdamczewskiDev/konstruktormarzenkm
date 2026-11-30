@@ -1,15 +1,16 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-interface Props { photos: ImageMetadata[]; alt?: string; limit?: number }
-const { photos, alt = '', limit } = Astro.props;
+// whole = pokaż całe zdjęcie bez przycinania (np. certyfikaty, dyplomy)
+interface Props { photos: ImageMetadata[]; alt?: string; limit?: number; whole?: boolean }
+const { photos, alt = '', limit, whole = false } = Astro.props;
 const list = limit ? photos.slice(0, limit) : photos;
 const full = await Promise.all(list.map((p) => getImage({ src: p, width: 1600, format: 'webp' })));
 ---
-<div class="photo-grid">
+<div class:list={['photo-grid', { 'photo-grid--whole': whole }]}>
   {list.map((p, i) => (
     <a href={full[i].src}>
-      <Image src={p} alt={alt ? `${alt} – zdjęcie ${i + 1}` : `Zdjęcie ${i + 1}`} width={360} height={360} fit="cover" widths={[240, 360]} sizes="(max-width: 600px) 46vw, 220px" />
+      <Image src={p} alt={alt ? `${alt} – zdjęcie ${i + 1}` : `Zdjęcie ${i + 1}`} width={360} height={whole ? undefined : 360} fit={whole ? undefined : 'cover'} widths={[240, 360]} sizes="(max-width: 600px) 46vw, 220px" />
     </a>
   ))}
 </div>
