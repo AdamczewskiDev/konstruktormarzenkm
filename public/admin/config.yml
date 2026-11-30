@@ -9,6 +9,11 @@ backend:
     update: 'Zmiana aktualności: {{slug}}'
     delete: 'Usunięcie aktualności: {{slug}}'
 
+# Domyślny folder na pliki z ogólnej biblioteki multimediów (Sveltia wymaga go zawsze).
+# Zdjęcia aktualności i tak trafiają do folderu wpisu (media_folder: '' w kolekcji niżej).
+media_folder: public/uploads
+public_folder: /uploads
+
 site_url: https://konstruktormarzenkm.pl
 display_url: https://konstruktormarzenkm.pl
 logo_url: /favicon.svg
