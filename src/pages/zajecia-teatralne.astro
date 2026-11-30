@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactCTA from '../components/ContactCTA.astro';
@@ -39,7 +40,7 @@ const closedGroups = groups.filter((g) => !g.open);
     <div class="wrap">
       <span class="eyebrow">Grupy w instytucjach</span>
       <h2>Grupy dla seniorów i osób z niepełnosprawnościami</h2>
-      <p class="lead">Te zajęcia są dostępne dla uczestników instytucji, w których działają grupy. Chcesz podobnych zajęć w swojej placówce? <a href="/warsztaty-i-projekty-edukacyjne/">Zobacz ofertę dla instytucji</a>.</p>
+      <p class="lead">Te zajęcia są dostępne dla uczestników instytucji, w których działają grupy. Chcesz podobnych zajęć w swojej placówce? <a href={u('/warsztaty-i-projekty-edukacyjne/')}>Zobacz ofertę dla instytucji</a>.</p>
       <div class="grid grid--3 groups">
         {closedGroups.map((g) => (
           <article class="group">

@@ -1,12 +1,28 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base title="Nie znaleziono strony">
+  <!-- GitHub Pages nie obsługuje przekierowań serwerowych: stare adresy WordPressa przekierowujemy tutaj. -->
+  <script is:inline define:vars={{ base }}>
+    const rules = [
+      [/^\/category\//, '/aktualnosci/'],
+      [/^\/feed\/?$/, '/aktualnosci/'],
+      [/^\/author\//, '/o-mnie/'],
+      [/^\/wp-admin(\/|$)/, '/admin/'],
+      [/^\/wp-login\.php$/, '/admin/'],
+      [/^\/home\/?$/, '/'],
+    ];
+    const path = location.pathname.slice(base.length) || '/';
+    const hit = rules.find(([re]) => re.test(path));
+    if (hit) location.replace(base + hit[1]);
+  </script>
   <PageHero eyebrow="Błąd 404" title="Ta scena jest pusta" lead="Strona, której szukasz, nie istnieje lub została przeniesiona.">
     <div class="btn-row">
-      <a class="btn btn--gold" href="/">Strona główna</a>
-      <a class="btn btn--outline" href="/aktualnosci/">Aktualności</a>
+      <a class="btn btn--gold" href={u('/')}>Strona główna</a>
+      <a class="btn btn--outline" href={u('/aktualnosci/')}>Aktualności</a>
     </div>
   </PageHero>
 </Base>

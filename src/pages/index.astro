@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ContactCTA from '../components/ContactCTA.astro';
@@ -25,7 +26,7 @@ const latest = (await getPosts()).slice(0, 3);
         </p>
         <div class="btn-row">
           <a class="btn btn--gold" href={mailto('Zapytanie o warsztaty teatralne')}>Zapytaj o warsztaty</a>
-          <a class="btn btn--outline" href="/warsztaty-i-projekty-edukacyjne/">Zobacz ofertę warsztatów</a>
+          <a class="btn btn--outline" href={u('/warsztaty-i-projekty-edukacyjne/')}>Zobacz ofertę warsztatów</a>
         </div>
         <p class="hero__phone">lub zadzwoń: <a href={site.phoneHref}>{site.phone}</a></p>
       </div>
@@ -43,7 +44,7 @@ const latest = (await getPosts()).slice(0, 3);
       <span class="eyebrow">Oferta</span>
       <h2>Czego szukasz?</h2>
       <div class="paths">
-        <a class="path path--main" href="/warsztaty-i-projekty-edukacyjne/">
+        <a class="path path--main" href={u('/warsztaty-i-projekty-edukacyjne/')}>
           <Image src={workshop} alt="" width={720} widths={[400, 720]} sizes="(max-width: 860px) 100vw, 560px" />
           <div class="path__body">
             <span class="path__tag">Dla instytucji i organizatorów</span>
@@ -52,7 +53,7 @@ const latest = (await getPosts()).slice(0, 3);
             <span class="path__more">Poznaj warsztaty →</span>
           </div>
         </a>
-        <a class="path" href="/zajecia-teatralne/">
+        <a class="path" href={u('/zajecia-teatralne/')}>
           <Image src={kids} alt="" width={480} widths={[400, 480]} sizes="(max-width: 860px) 100vw, 360px" />
           <div class="path__body">
             <span class="path__tag">Dla rodziców i uczestników</span>
@@ -61,7 +62,7 @@ const latest = (await getPosts()).slice(0, 3);
             <span class="path__more">Grupy i terminy →</span>
           </div>
         </a>
-        <a class="path" href="/teatr-jednego-karola/">
+        <a class="path" href={u('/teatr-jednego-karola/')}>
           <Image src={stage} alt="" width={480} widths={[400, 480]} sizes="(max-width: 860px) 100vw, 360px" />
           <div class="path__body">
             <span class="path__tag">Dla organizatorów wydarzeń</span>
@@ -81,7 +82,7 @@ const latest = (await getPosts()).slice(0, 3);
           <span class="eyebrow">Aktualności</span>
           <h2>Co słychać na scenie</h2>
         </div>
-        <a class="btn btn--outline" href="/aktualnosci/">Wszystkie aktualności</a>
+        <a class="btn btn--outline" href={u('/aktualnosci/')}>Wszystkie aktualności</a>
       </div>
       <div class="grid grid--3">
         {latest.map((post) => <NewsCard post={post} />)}

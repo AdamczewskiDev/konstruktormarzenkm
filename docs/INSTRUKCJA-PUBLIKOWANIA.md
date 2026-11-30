@@ -5,8 +5,8 @@ Cały proces trwa ok. 3 minut. Potrzebujesz tylko przeglądarki (komputer lub te
 ## Raz na początku: logowanie
 
 1. Wejdź na **https://konstruktormarzenkm.pl/admin/**
-2. Kliknij **„Sign in with GitHub”** (Zaloguj przez GitHub).
-3. Wpisz login i hasło do swojego konta GitHub (założonego przy przekazaniu strony).
+2. Kliknij **„Sign In with Token”** (Zaloguj tokenem).
+3. Wklej **token GitHub**, który dostałeś przy przekazaniu strony (długi ciąg znaków zaczynający się od `github_pat_`). Trzymaj go jak hasło.
 4. Przeglądarka zapamięta logowanie — kolejnym razem od razu zobaczysz panel.
 
 > Zapisz sobie adres **/admin/** w zakładkach przeglądarki.
@@ -36,7 +36,7 @@ Cały proces trwa ok. 3 minut. Potrzebujesz tylko przeglądarki (komputer lub te
 | Sytuacja | Co zrobić |
 |---|---|
 | Wpisu nie widać na stronie | Odczekaj 2 minuty i odśwież stronę (na telefonie: przeciągnij w dół). |
-| Panel prosi o ponowne logowanie | Kliknij „Sign in with GitHub” — to normalne co jakiś czas. |
+| Panel prosi o ponowne logowanie | Kliknij „Sign In with Token” i wklej token jeszcze raz. Jeśli nie działa, token mógł wygasnąć — poproś o nowy. |
 | Zdjęcie się nie wgrywa | Sprawdź, czy to plik JPG/PNG mniejszy niż 20 MB. |
 | Nadal problem | Napisz do Damiana — każda zmiana jest zapisana w historii i można ją cofnąć. |
 

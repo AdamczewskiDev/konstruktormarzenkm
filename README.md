@@ -1,6 +1,6 @@
 # Konstruktor Marzeń KM — strona www
 
-Statyczna strona Astro, hostowana na Cloudflare Pages, z panelem publikacji Sveltia CMS (`/admin/`).
+Statyczna strona Astro, hostowana na GitHub Pages, z panelem publikacji Sveltia CMS (`/admin/`).
 Decyzja i uzasadnienie: [`_bmad-output/planning-artifacts/architecture/architecture.md`](../_bmad-output/planning-artifacts/architecture/architecture.md).
 Instrukcja dla autora: [`docs/INSTRUKCJA-PUBLIKOWANIA.md`](docs/INSTRUKCJA-PUBLIKOWANIA.md).
 
@@ -23,20 +23,20 @@ npm run preview
 | Strony stałe | `src/pages/*.astro` |
 | Wygląd (kolory, fonty) | `src/styles/global.css` |
 | Konfiguracja panelu | `public/admin/config.yml` |
-| Przekierowania 301 / nagłówki | `public/_redirects`, `public/_headers` |
+| Przekierowania starych adresów | `src/pages/404.astro` |
 
 Adresy wpisów są takie jak w WordPressie (`/RRRR/MM/DD/slug/`), więc linki z Google i Facebooka działają bez zmian.
 
 ## Uruchomienie (jednorazowo)
 
-1. **Repozytorium GitHub** — utwórz prywatne repo (np. `konstruktormarzenkm`) i wypchnij katalog `site/` jako jego root.
-2. **Konto GitHub dla Karola** — załóż/użyj jego konta i dodaj je jako *collaborator* (Write) do repo.
-3. **Cloudflare Pages** — Workers & Pages → Create → Pages → Connect to Git → wybierz repo.
-   Build command: `npm run build`, output: `dist`, zmienna `NODE_VERSION=22`. Plan Free.
-4. **Logowanie do panelu (OAuth)** — wdróż darmowy Worker [`sveltia-cms-auth`](https://github.com/sveltia/sveltia-cms-auth) (przycisk „Deploy to Cloudflare”), utwórz GitHub OAuth App z callbackiem `https://<worker>/callback`, ustaw `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `ALLOWED_DOMAINS=konstruktormarzenkm.pl,*.pages.dev`.
-   Następnie w `public/admin/config.yml` uzupełnij `repo` i `base_url`.
-5. **Akceptacja na podglądzie** `*.pages.dev` — przejście z Karolem przez stronę i próbna publikacja (PRD SM-2).
-6. **Domena** — Pages → Custom domains → `konstruktormarzenkm.pl` i `www`; zmiana DNS u rejestratora wg instrukcji Cloudflare. Stary WordPress można wyłączyć dopiero po kilku dniach poprawnego działania.
+Hosting: **GitHub Pages** (darmowy dla publicznego repo). Każdy push na `main` buduje i publikuje stronę przez `.github/workflows/deploy.yml`.
+
+1. **Repozytorium** — publiczne `AdamczewskiDev/konstruktormarzenkm`; Settings → Pages → Source: **GitHub Actions**.
+2. **Podgląd** — `https://adamczewskidev.github.io/konstruktormarzenkm/` (z `noindex`). Workflow sam ustawia `SITE_URL`/`BASE_PATH` z `actions/configure-pages`, dlatego linki wewnętrzne idą przez `u()` z `src/lib/url.ts`.
+3. **Konto GitHub dla Karola** — dodaj jako *collaborator* (Write). Logowanie do `/admin/` tokenem: Karol tworzy *fine-grained personal access token* (Settings → Developer settings → Personal access tokens → Fine-grained) z dostępem tylko do tego repo i uprawnieniem **Contents: Read and write**, potem w panelu „Sign In with Token”.
+4. **Akceptacja na podglądzie** — przejście z Karolem przez stronę i próbna publikacja (PRD SM-2).
+5. **Domena** — Settings → Pages → Custom domain: `konstruktormarzenkm.pl`, potem u rejestratora DNS: rekordy `A` dla `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` oraz `CNAME` dla `www` → `adamczewskidev.github.io`. Po weryfikacji zaznacz **Enforce HTTPS** i uruchom workflow ponownie (Actions → Run workflow), żeby zbudować stronę bez prefiksu `/konstruktormarzenkm/`. Stary WordPress można wyłączyć dopiero po kilku dniach poprawnego działania.
+6. **Przekierowania starych adresów WordPressa** — GitHub Pages nie ma przekierowań serwerowych; obsługuje je skrypt w `src/pages/404.astro`.
 7. **Po starcie** — Google Search Console: dodaj właściwość, zgłoś `sitemap-index.xml`; powtórz PageSpeed (PRD SM-3).
 
 ## Migracja z WordPressa

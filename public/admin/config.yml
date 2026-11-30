@@ -1,10 +1,9 @@
 # Panel publikacji Karola: https://konstruktormarzenkm.pl/admin/
-# TODO przed startem: uzupełnić repo i base_url (patrz site/README.md → „Uruchomienie”).
+# Logowanie: GitHub Pages nie ma serwera OAuth, więc Karol loguje się tokenem GitHub (patrz docs/INSTRUKCJA-PUBLIKOWANIA.md).
 backend:
   name: github
-  repo: OWNER/konstruktormarzenkm   # TODO: właściwe repozytorium GitHub
+  repo: AdamczewskiDev/konstruktormarzenkm
   branch: main
-  base_url: https://km-cms-auth.OWNER.workers.dev   # TODO: adres Workera OAuth (sveltia-cms-auth)
   commit_messages:
     create: 'Nowa aktualność: {{slug}}'
     update: 'Zmiana aktualności: {{slug}}'

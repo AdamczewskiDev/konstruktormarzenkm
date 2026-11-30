@@ -1,4 +1,5 @@
 // Dane wspólne dla całej witryny. Zmiana tutaj = zmiana wszędzie.
+import { u } from '../lib/url';
 export const site = {
   name: 'Konstruktor Marzeń KM',
   person: 'Karol Mazurek',
@@ -23,12 +24,12 @@ export const site = {
 export const mailto = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
 export const nav = [
-  { href: '/warsztaty-i-projekty-edukacyjne/', label: 'Warsztaty' },
-  { href: '/zajecia-teatralne/', label: 'Zajęcia' },
-  { href: '/teatr-jednego-karola/', label: 'Spektakle' },
-  { href: '/aktualnosci/', label: 'Aktualności' },
-  { href: '/galeria-multimedia/', label: 'Galeria' },
-  { href: '/o-mnie/', label: 'O mnie' },
+  { href: u('/warsztaty-i-projekty-edukacyjne/'), label: 'Warsztaty' },
+  { href: u('/zajecia-teatralne/'), label: 'Zajęcia' },
+  { href: u('/teatr-jednego-karola/'), label: 'Spektakle' },
+  { href: u('/aktualnosci/'), label: 'Aktualności' },
+  { href: u('/galeria-multimedia/'), label: 'Galeria' },
+  { href: u('/o-mnie/'), label: 'O mnie' },
 ];
 
 // Grupy teatralne — źródło: /zajecia-teatralne/ (stan na 2026-11-26, 6 grup).

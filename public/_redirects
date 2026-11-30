@@ -1,8 +1,0 @@
-# Stare adresy WordPressa → nowe odpowiedniki (301 = SEO bez strat)
-/category/aktualnosci/*   /aktualnosci/   301
-/category/*               /aktualnosci/   301
-/feed/                    /aktualnosci/   301
-/author/*                 /o-mnie/        301
-/wp-admin/*               /admin/         302
-/wp-login.php             /admin/         302
-/home/                    /               301

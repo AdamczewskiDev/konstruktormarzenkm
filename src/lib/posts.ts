@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { u } from './url';
 
 type Post = CollectionEntry<'aktualnosci'>;
 
@@ -9,7 +10,7 @@ export const postParts = (p: Post) => {
 };
 export const postUrl = (p: Post) => {
   const { yyyy, mm, dd, slug } = postParts(p);
-  return `/${yyyy}/${mm}/${dd}/${slug}/`;
+  return u(`/${yyyy}/${mm}/${dd}/${slug}/`);
 };
 export const formatDate = (d: Date) => d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
