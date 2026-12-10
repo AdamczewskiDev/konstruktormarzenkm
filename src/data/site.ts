@@ -62,8 +62,16 @@ export const groups: { name: string; place: string; who: string; when: string; s
     name: 'Teatr „Retro”',
     place: 'Klub Senior+ w Milejowie',
     who: 'seniorzy',
-    when: 'środy, 10:00–12:00',
+    when: 'środy, 8:00–10:00',
     signup: 'Dla uczestników Klubu Senior+.',
+    open: false,
+  },
+  {
+    name: 'Teatr DDS – „Dojrzałość Daje Siłę”',
+    place: 'Dzienny Dom Seniora w Jaszczowie',
+    who: 'seniorzy',
+    when: 'środy, 10:30–12:30',
+    signup: 'Dostępne wyłącznie dla uczestników DDS w Jaszczowie.',
     open: false,
   },
   {

@@ -1,13 +1,22 @@
 ---
-interface Props { eyebrow?: string; title: string; lead?: string }
-const { eyebrow, title, lead } = Astro.props;
+// Opcjonalne `image` – zdjęcie po prawej stronie baneru (na telefonie pod tekstem).
+import { Image } from 'astro:assets';
+interface Props { eyebrow?: string; title: string; lead?: string; image?: ImageMetadata; imageAlt?: string }
+const { eyebrow, title, lead, image, imageAlt = '' } = Astro.props;
 ---
-<section class="page-hero">
-  <div class="wrap">
-    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-    <h1>{title}</h1>
-    {lead && <p class="lead">{lead}</p>}
-    <slot />
+<section class:list={['page-hero', { 'page-hero--img': image }]}>
+  <div class="wrap page-hero__inner">
+    <div class="page-hero__text">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    {image && (
+      <div class="page-hero__img">
+        <Image src={image} alt={imageAlt} width={560} widths={[320, 480, 560]} sizes="(max-width: 860px) 80vw, 440px" loading="eager" fetchpriority="high" />
+      </div>
+    )}
   </div>
 </section>
 <style>
@@ -15,4 +24,12 @@ const { eyebrow, title, lead } = Astro.props;
   .page-hero::after { content: ''; position: absolute; right: -80px; top: -80px; width: 280px; height: 280px; border: 2px solid rgb(242 188 27 / .25); transform: rotate(45deg); }
   .page-hero .lead { color: #d6d3cc; }
   h1 { max-width: 22ch; }
+  .page-hero--img .page-hero__inner { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .page-hero__img { position: relative; z-index: 1; }
+  .page-hero__img::before { content: ''; position: absolute; inset: 24px -16px -16px 24px; border: 2px solid var(--gold); border-radius: var(--radius); }
+  .page-hero__img img { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+  @media (max-width: 860px) {
+    .page-hero--img .page-hero__inner { grid-template-columns: 1fr; }
+    .page-hero__img { max-width: 420px; margin: 8px auto 0; }
+  }
 </style>
