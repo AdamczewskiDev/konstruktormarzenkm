@@ -9,6 +9,7 @@ import { testimonials, mailto } from '../data/site';
 const photos = Object.values(
   import.meta.glob<{ default: ImageMetadata }>('../assets/strony/warsztaty-i-projekty-edukacyjne/*.jpg', { eager: true }),
 ).map((m) => m.default);
+import heroImg from '../assets/strony/hero/karol-kartki.jpg';
 import lead from '../assets/strony/o-mnie/79f4b14db6ac98169851d3f52-scaled.jpg';
 
 const audiences = ['dzieci', 'młodzież', 'dorośli', 'seniorzy', 'osoby z niepełnosprawnościami'];
@@ -25,6 +26,8 @@ const skills = ['świadomość ciała i ruchu', 'improwizacja', 'interpretacja t
     eyebrow="Dla instytucji i organizatorów"
     title="Warsztaty i projekty edukacyjne"
     lead="Teatr to nie tylko scena — to przede wszystkim ludzie, emocje i wspólna podróż w świat wyobraźni. Prowadzę warsztaty, które rozwijają kreatywność, pewność siebie i umiejętność pracy w grupie."
+    image={heroImg}
+    imageAlt="Karol Mazurek w żółtym golfie z kartkami scenariusza w dłoniach"
   >
     <div class="btn-row">
       <a class="btn btn--gold" href={mailto('Zapytanie o warsztaty teatralne')}>Zapytaj o termin</a>

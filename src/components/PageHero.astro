@@ -24,6 +24,7 @@ const { eyebrow, title, lead, image, imageAlt = '' } = Astro.props;
   .page-hero::after { content: ''; position: absolute; right: -80px; top: -80px; width: 280px; height: 280px; border: 2px solid rgb(242 188 27 / .25); transform: rotate(45deg); }
   .page-hero .lead { color: #d6d3cc; }
   h1 { max-width: 22ch; }
+  .page-hero--img::after { display: none; }
   .page-hero--img .page-hero__inner { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
   .page-hero__img { position: relative; z-index: 1; }
   .page-hero__img::before { content: ''; position: absolute; inset: 24px -16px -16px 24px; border: 2px solid var(--gold); border-radius: var(--radius); }

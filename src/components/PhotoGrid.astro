@@ -5,7 +5,7 @@ import type { ImageMetadata } from 'astro';
 interface Props { photos: ImageMetadata[]; alt?: string; limit?: number; whole?: boolean }
 const { photos, alt = '', limit, whole = false } = Astro.props;
 const list = limit ? photos.slice(0, limit) : photos;
-const full = await Promise.all(list.map((p) => getImage({ src: p, width: 1600, format: 'webp' })));
+const full = await Promise.all(list.map((p) => getImage({ src: p, width: 1600, format: 'webp', quality: 72 })));
 ---
 <div class:list={['photo-grid', { 'photo-grid--whole': whole }]}>
   {list.map((p, i) => (

@@ -5,17 +5,22 @@ import PageHero from '../components/PageHero.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import { Image } from 'astro:assets';
 import { groups, site } from '../data/site';
-import gagatki from '../content/galeria/uciekam-od-ziemskich-obowiazkow-teatr-gagatki-gok-milejow/736290107_1468692468627095_4105928279086398517_n.jpg';
-import zaKulisami from '../content/galeria/musical-wehikul-czasu-teatr-za-kulisami-centrum-kultury-gmin/650367256_1422019426636465_833788034712699987_n.jpg';
-import retro from '../content/galeria/szuflady-pelne-marzen-teatr-retro-klub-senior-w-milejowie/736396593_1469490628547279_172585401750126934_n.jpg';
-import horyzont from '../content/galeria/kroki-marzen-teatr-horyzont-sds-leczna/img_2299-scaled.jpg';
+import horyzont from '../assets/strony/grupy/horyzont.jpg';
+import odlot from '../assets/strony/grupy/odlot.jpg';
+import retro from '../assets/strony/grupy/retro.jpg';
+import gagatki from '../assets/strony/grupy/gagatki.jpg';
+import zaKulisami from '../assets/strony/grupy/za-kulisami.jpg';
+import echo from '../assets/strony/grupy/echo.jpg';
+import heroImg from '../assets/strony/hero/karol-krzeslo.jpg';
 
-// Zdjęcia grup (ze spektakli w galerii). Grupa bez zdjęcia wyświetla się bez niego.
+// Zdjęcia grup – te same co na starej stronie konstruktormarzenkm.pl. Grupa bez zdjęcia wyświetla się bez niego.
 const photos: Record<string, ImageMetadata> = {
+  'Teatr „Horyzont”': horyzont,
+  'Teatr „Odlot”': odlot,
+  'Teatr „Retro”': retro,
   'Teatr „Gagatki”': gagatki,
   'Teatr „Za Kulisami”': zaKulisami,
-  'Teatr „Retro”': retro,
-  'Teatr „Horyzont”': horyzont,
+  'Teatr „Echo”': echo,
 };
 const openGroups = groups.filter((g) => g.open);
 const closedGroups = groups.filter((g) => !g.open);
@@ -26,6 +31,8 @@ const closedGroups = groups.filter((g) => !g.open);
     eyebrow="Dla rodziców i uczestników"
     title="Zajęcia teatralne"
     lead="Teatr to przestrzeń spotkania, wyobraźni i odwagi. Prowadzę zajęcia dla dzieci, młodzieży, dorosłych, seniorów oraz osób z niepełnosprawnościami — wspólnie odkrywamy siłę słowa, ruchu i emocji."
+    image={heroImg}
+    imageAlt="Karol Mazurek w żółtym golfie zagląda przez oparcie krzesła"
   />
 
   <section class="section">
