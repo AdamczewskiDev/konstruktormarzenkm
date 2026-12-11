@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import NewsCard from '../../components/NewsCard.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
 import { getPosts } from '../../lib/posts';
 
 export const getStaticPaths = (async ({ paginate }) => paginate(await getPosts(), { pageSize: 12 })) satisfies GetStaticPaths;
@@ -24,6 +25,8 @@ const { page } = Astro.props as { page: Page<CollectionEntry<'aktualnosci'>> };
       )}
     </div>
   </section>
+
+  <ContactCTA />
 </Base>
 
 <style>

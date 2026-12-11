@@ -1,51 +1,26 @@
 ---
-// Główne wezwanie do działania (PRD FR-1/FR-3): zapytanie o współpracę przez telefon lub e-mail.
+// Baner „Masz pytania?” nad stopką – jak na starej stronie konstruktormarzenkm.pl (prośba Karola).
+// Ten sam tekst na każdej podstronie; telefon i e-mail są w stopce i na stronie Kontakt.
 import { Image } from 'astro:assets';
-import { site, mailto } from '../data/site';
-// Tło jak w banerze „Masz pytania?” na starej stronie: Karol wskazujący na widza.
+import { u } from '../lib/url';
 import bg from '../assets/strony/hero/karol-pytania.jpg';
-interface Props { title?: string; text?: string; subject?: string; id?: string }
-const {
-  title = 'Porozmawiajmy o warsztatach dla Twojej grupy',
-  text = 'Zadzwoń lub napisz — powiedz, dla kogo ma być warsztat (wiek, liczba osób), gdzie i kiedy. Dopasuję program do Waszych potrzeb.',
-  subject = 'Zapytanie o warsztaty teatralne',
-  id,
-} = Astro.props;
 ---
-<section class="cta section--dark" id={id}>
-  <Image src={bg} alt="" width={1600} widths={[800, 1200, 1600]} sizes="100vw" class="cta__bg" />
-  <div class="wrap cta__inner">
-    <div>
-      <span class="eyebrow">Współpraca</span>
-      <h2>{title}</h2>
-      <p class="lead">{text}</p>
-    </div>
-    <div class="cta__actions">
-      <a class="cta__big" href={site.phoneHref}>
-        <span class="cta__label">Zadzwoń</span>
-        <span class="cta__value">{site.phone}</span>
-        <span class="cta__hint">{site.phoneHours}</span>
-      </a>
-      <a class="cta__big" href={mailto(subject)}>
-        <span class="cta__label">Napisz e-mail</span>
-        <span class="cta__value cta__value--mail">{site.email}</span>
-      </a>
-    </div>
+<section class="ask">
+  <Image src={bg} alt="" width={1600} widths={[800, 1200, 1600]} sizes="100vw" class="ask__bg" />
+  <div class="wrap ask__inner">
+    <span class="eyebrow">Konstruktor Marzeń</span>
+    <h2>Masz pytania?</h2>
+    <p>Chętnie udzielę dodatkowych informacji o zajęciach, współpracy i projektach. Napisz do mnie — odpowiem najszybciej, jak to możliwe.</p>
+    <a class="btn btn--gold ask__btn" href={u('/kontakt/')}>Kontakt</a>
   </div>
 </section>
 <style>
-  .cta { position: relative; overflow: hidden; isolation: isolate; padding-block: clamp(56px, 8vw, 96px); background: var(--ink); }
-  .cta__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; }
-  .cta::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(20 20 28 / .9) 0%, rgb(20 20 28 / .55) 50%, rgb(20 20 28 / .85) 100%); }
-  .cta__inner { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: center; }
-  .cta__actions { display: grid; gap: 14px; }
-  .cta__big {
-    display: grid; gap: 2px; text-decoration: none; padding: 20px 24px; border-radius: var(--radius);
-    background: rgb(20 20 28 / 0.55); backdrop-filter: blur(4px); border: 1px solid rgb(242 188 27 / 0.35); transition: background .15s, border-color .15s;
-  }
-  .cta__big:hover { background: rgb(242 188 27 / 0.12); border-color: var(--gold); }
-  .cta__label { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: var(--gold); font-weight: 600; }
-  .cta__value { font: 700 clamp(1.4rem, 3vw, 1.9rem)/1.25 var(--font-head); color: var(--white); }
-  .cta__value--mail { font-size: clamp(1.05rem, 2.4vw, 1.35rem); overflow-wrap: anywhere; }
-  .cta__hint { font-size: .9rem; color: #bdbab2; }
+  .ask { position: relative; overflow: hidden; isolation: isolate; background: var(--ink); color: var(--white); text-align: center; padding-block: clamp(80px, 12vw, 150px); }
+  .ask__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 25%; }
+  .ask::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(20 20 28 / .62); }
+  .ask__inner { display: flex; flex-direction: column; align-items: center; }
+  .ask .eyebrow { color: var(--gold); text-transform: none; letter-spacing: .02em; font-size: 1.05rem; font-weight: 500; text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+  .ask h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: .2em 0 .4em; }
+  .ask p { max-width: 62ch; color: #ece9e2; margin: 0 0 1.8em; text-shadow: 0 1px 8px rgb(0 0 0 / .5); }
+  .ask__btn { text-transform: uppercase; letter-spacing: .12em; padding-inline: 2.2em; }
 </style>
