@@ -7,9 +7,12 @@ import PhotoGrid from '../components/PhotoGrid.astro';
 import { testimonials, mailto } from '../data/site';
 import Quotes from '../components/Quotes.astro';
 
-const photos = Object.values(
+// Najnowsze zdjęcia z zajęć (pliki zajecia-*) na początku, żeby były widoczne po zwinięciu galerii.
+const photos = Object.entries(
   import.meta.glob<{ default: ImageMetadata }>('../assets/strony/warsztaty-i-projekty-edukacyjne/*.jpg', { eager: true }),
-).map((m) => m.default);
+)
+  .sort(([a], [b]) => Number(!a.includes('/zajecia-')) - Number(!b.includes('/zajecia-')) || a.localeCompare(b))
+  .map(([, m]) => m.default);
 import heroImg from '../assets/strony/hero/karol-kartki.jpg';
 import lead from '../assets/strony/o-mnie/79f4b14db6ac98169851d3f52-scaled.jpg';
 

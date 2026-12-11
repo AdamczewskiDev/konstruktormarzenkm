@@ -1,8 +1,10 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import PhotoGrid from '../components/PhotoGrid.astro';
+import heroImg from '../assets/strony/hero/kawa-w-locie-scena.jpg';
 import { Image } from 'astro:assets';
 import czyWarto from '../assets/strony/teatr-jednego-karola/474899626_1047075644119076_4146542137374201020_n.jpg';
 import kawaWLocie from '../assets/strony/teatr-jednego-karola/kopia-zdjecie-agata-flisiak.jpg';
@@ -21,12 +23,17 @@ const shows = [
     year: '2024',
     photo: kawaWLocie,
     text: 'Bardzo osobista opowieść o przodkach, korzeniach i pamięci — historia rodziny z Lublina, o lotnictwie, kawie i modzie, pełna pasji, tajemnic i życiowych dylematów. Reżyseria: Arkadiusz Ziętek.',
+    offer: '/oferty/kawa-w-locie-oferta.pdf',
+    offerNew: '/oferty/kawa-w-locie-oferta-nowa-wariant-1.pdf',
+    offerNew2: '/oferty/kawa-w-locie-oferta-nowa-wariant-2.pdf',
   },
 ];
 ---
 
 <Base title="Teatr Jednego Karola – monodramy" description="Teatr Jednego Karola: autorskie monodramy Karola Mazurka „Czy warto…?” i „Kawa w Locie”. Zaproś spektakl na festiwal, przegląd lub wydarzenie kulturalne.">
   <PageHero
+    image={heroImg}
+    imageAlt="Karol Mazurek ustawia reflektor w spektaklu Kawa w Locie"
     eyebrow="Spektakle"
     title="Teatr Jednego Karola"
     lead="Autorski projekt stworzony z potrzeby mówienia własnym głosem. Monodramy osobiste — głębokie, intymne opowieści, które pozwalają na bezpośredni kontakt z widzem."
@@ -41,6 +48,13 @@ const shows = [
             <span class="show__year">{s.year}</span>
             <h2>{s.title}</h2>
             <p>{s.text}</p>
+            {s.offer && (
+              <div class="show__offers">
+                <a class="btn btn--gold" href={u(s.offer)} target="_blank" rel="noopener">Zobacz ofertę spektaklu (PDF)</a>
+                {s.offerNew && <a class="btn btn--outline" href={u(s.offerNew)} target="_blank" rel="noopener">Zobacz ofertę spektaklu (nowa oferta, wariant 1 – do zatwierdzenia)</a>}
+                {s.offerNew2 && <a class="btn btn--outline" href={u(s.offerNew2)} target="_blank" rel="noopener">Zobacz ofertę spektaklu (nowa oferta, wariant 2 – do zatwierdzenia)</a>}
+              </div>
+            )}
           </article>
         ))}
       </div>
@@ -66,6 +80,7 @@ const shows = [
   .show { background: var(--white); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); border-top: 4px solid var(--gold); }
   .show__img { display: block; width: calc(100% + 64px); max-width: none; margin: -32px -32px 24px; aspect-ratio: 3 / 2; object-fit: cover; }
   .show { overflow: hidden; }
+  .show__offers { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 12px; }
   .show__year { font-weight: 600; color: var(--gold-text); letter-spacing: .1em; }
   .note { margin-top: 40px; }
 </style>

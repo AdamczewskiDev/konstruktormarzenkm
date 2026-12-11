@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import NewsCard from '../../components/NewsCard.astro';
+import heroImg from '../../assets/strony/hero/karol-przez-ramie.jpg';
 import ContactCTA from '../../components/ContactCTA.astro';
 import { getPosts } from '../../lib/posts';
 
@@ -12,7 +13,7 @@ const { page } = Astro.props as { page: Page<CollectionEntry<'aktualnosci'>> };
 ---
 
 <Base title={page.currentPage > 1 ? `Aktualności – strona ${page.currentPage}` : 'Aktualności'} description="Aktualności z działalności Karola Mazurka: premiery, festiwale, warsztaty i wydarzenia grup teatralnych.">
-  <PageHero eyebrow="Aktualności" title="Co słychać na scenie" lead="Premiery, festiwale, warsztaty i codzienność grup teatralnych." />
+  <PageHero image={heroImg} imageAlt="Karol Mazurek siedzi na krześle i patrzy przez ramię" eyebrow="Aktualności" title="Co słychać na scenie" lead="Premiery, festiwale, warsztaty i codzienność grup teatralnych." />
   <section class="section">
     <div class="wrap">
       <div class="grid grid--3">{page.data.map((post) => <NewsCard post={post} headingLevel="h2" />)}</div>

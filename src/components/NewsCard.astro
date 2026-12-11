@@ -11,6 +11,7 @@ const cover = post.data.image ?? post.data.gallery[0];
   <div class="card__body">
     <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
     <H class="news-card__title"><a href={postUrl(post)}>{post.data.title}</a></H>
+    <span class="news-card__more" aria-hidden="true">Zobacz więcej →</span>
   </div>
 </article>
 <style>
@@ -19,5 +20,7 @@ const cover = post.data.image ?? post.data.gallery[0];
   time { font-size: .85rem; color: var(--gold-text); font-weight: 600; }
   .news-card__title { font-size: 1.2rem; margin: 0; }
   .news-card__title a { text-decoration: none; }
+  .news-card__more { margin-top: auto; padding-top: 12px; font-weight: 600; color: var(--gold-text); }
+  .news-card:hover .news-card__more { text-decoration: underline; }
   .news-card__title a::after { content: ''; position: absolute; inset: 0; } /* cała karta klikalna */
 </style>

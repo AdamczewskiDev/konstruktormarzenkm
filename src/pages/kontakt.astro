@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { site, mailto } from '../data/site';
+import heroImg from '../assets/strony/hero/karol-pytania.jpg';
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.address.street}, ${site.address.postal} ${site.address.city}`)}`;
 const topics = [
   { label: 'Warsztaty dla instytucji', subject: 'Zapytanie o warsztaty teatralne' },
@@ -16,6 +17,8 @@ const topics = [
     eyebrow="Kontakt"
     title="Porozmawiajmy"
     lead="Masz pytania o zajęcia teatralne, współpracę artystyczną albo chcesz zaprosić mnie i moje grupy na festiwal czy wydarzenie? Z przyjemnością odpowiem."
+    image={heroImg}
+    imageAlt="Karol Mazurek w żółtym golfie wskazuje palcem na widza"
   />
 
   <section class="section">

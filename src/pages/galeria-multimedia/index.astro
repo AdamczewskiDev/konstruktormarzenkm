@@ -3,12 +3,13 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
+import heroImg from '../../assets/strony/hero/karol-dyrygent.jpg';
 import ContactCTA from '../../components/ContactCTA.astro';
 const albums = (await getCollection('galeria')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Base title="Galeria" description="Galeria zdjęć ze spektakli, premier, prób i festiwali grup teatralnych prowadzonych przez Karola Mazurka.">
-  <PageHero eyebrow="Galeria / multimedia" title="Teatr zapisany w kadrze" lead="Zdjęcia z prób, premier, festiwali oraz projektów — świadectwo pasji, wspólnej pracy i energii, jaka rodzi się na scenie.">
+  <PageHero image={heroImg} imageAlt="Karol Mazurek tyłem, z uniesionymi rękami jak dyrygent" eyebrow="Galeria / multimedia" title="Teatr zapisany w kadrze" lead="Zdjęcia z prób, premier, festiwali oraz projektów — świadectwo pasji, wspólnej pracy i energii, jaka rodzi się na scenie.">
     <nav aria-label="Albumy" class="albums-nav">
       <ul>{albums.map((a) => <li><a href={`#${a.id}`}>{a.data.title}</a></li>)}</ul>
     </nav>

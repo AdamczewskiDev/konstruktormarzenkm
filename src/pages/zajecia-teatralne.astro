@@ -38,7 +38,7 @@ const closedGroups = groups.filter((g) => !g.open);
   <section class="section">
     <div class="wrap">
       <span class="eyebrow">Otwarte zapisy</span>
-      <h2>Grupy dla dzieci</h2>
+      <h2>Grupy dla dzieci i młodzieży</h2>
       <p class="lead">Zapisy prowadzą ośrodki kultury, w których odbywają się zajęcia. Masz pytanie o zajęcia? <a href={site.phoneHref}>Zadzwoń: {site.phone}</a>.</p>
       <div class="grid grid--3 groups">
         {openGroups.map((g) => (
@@ -60,7 +60,7 @@ const closedGroups = groups.filter((g) => !g.open);
   <section class="section section--white">
     <div class="wrap">
       <span class="eyebrow">Grupy w instytucjach</span>
-      <h2>Grupy dla seniorów i osób z niepełnosprawnościami</h2>
+      <h2>Grupy dla dorosłych, seniorów i osób z niepełnosprawnościami</h2>
       <p class="lead">Te zajęcia są dostępne dla uczestników instytucji, w których działają grupy. Chcesz podobnych zajęć w swojej placówce? <a href={u('/warsztaty-i-projekty-edukacyjne/')}>Zobacz ofertę dla instytucji</a>.</p>
       <div class="grid grid--3 groups">
         {closedGroups.map((g) => (

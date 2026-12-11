@@ -4,16 +4,15 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import PhotoGrid from '../components/PhotoGrid.astro';
+import heroImg from '../assets/strony/hero/karol-ramiona.jpg';
 import photo from '../assets/strony/o-mnie/karol-11-scaled.jpg';
-import { u } from '../lib/url';
-import galaPhoto from '../content/aktualnosci/nagroda-z-okazji-jubileuszu-10-lecia-pracy-artystycznej/674363328_4400979766830689_8981995616698809344_n-1536x1022.jpg';
 const docs = Object.entries(
   import.meta.glob<{ default: ImageMetadata }>('../assets/strony/o-mnie/camscanner-*.jpg', { eager: true }),
 ).sort(([a], [b]) => a.localeCompare(b)).map(([, m]) => m.default);
 ---
 
 <Base title="O mnie – Karol Mazurek" description="Karol Mazurek – aktor, instruktor teatralny i reżyser. Ponad 200 spektakli, 30 premier, laureat Lubelskich Wyróżnień Kulturalnych „Żurawie” 2025. Prowadzi 7 grup teatralnych na Lubelszczyźnie.">
-  <PageHero eyebrow="Karol Mazurek" title="O mnie" lead="Aktor amator, instruktor teatralny, reżyser i twórca autorskich spektakli. Od ponad 12 lat nieprzerwanie na scenie." />
+  <PageHero image={heroImg} imageAlt="Karol Mazurek w żółtym golfie z rozłożonymi rękami" eyebrow="Karol Mazurek" title="O mnie" lead="Aktor amator, instruktor teatralny, reżyser i twórca autorskich spektakli. Od ponad 12 lat nieprzerwanie na scenie." />
 
   <section class="section">
     <div class="wrap split">
@@ -36,12 +35,9 @@ const docs = Object.entries(
       <ul>
         <li>Lubelskie Wyróżnienia Kulturalne „Żurawie” 2025 — laureat w kategorii „Słowo”</li>
         <li>Dyplom Uznania Prezydenta Miasta Lublin za działalność artystyczną (2022)</li>
+        <li>Nagroda Burmistrza Miasta Świdnik w dziedzinie kultury (2022)</li>
         <li>Nagroda Burmistrza Miasta Świdnik w dziedzinie kultury z okazji jubileuszu 10-lecia działalności artystycznej (2026)</li>
       </ul>
-      <figure class="award">
-        <Image src={galaPhoto} alt="Karol Mazurek z Burmistrzem Miasta Świdnik Marcinem Dmowskim podczas wręczenia nagrody z okazji jubileuszu 10-lecia" width={720} widths={[400, 720]} sizes="(max-width: 860px) 100vw, 640px" />
-        <figcaption>Wręczenie Nagrody Burmistrza Miasta Świdnik z okazji jubileuszu 10-lecia działalności artystycznej, kwiecień 2026. <a href={u('/2026/04/24/nagroda-z-okazji-jubileuszu-10-lecia-pracy-artystycznej/')}>Przeczytaj o nagrodzie →</a></figcaption>
-      </figure>
       <p>Od lat współpracuję z Międzynarodowym Festiwalem Teatrów Młodzieżowych „Kalejdoskop” w Europejskim Ośrodku Praktyk Teatralnych „Gardzienice”.</p>
       <p>Oprócz teatru jestem wokalistą — wraz z rodziną tworzę formację „Mazureczki Band”. Przez lata śpiewałem także w Świdnik Gospel Choir, z którym wystąpiłem m.in. na Stadionie Narodowym w Warszawie.</p>
     </div>
@@ -62,9 +58,5 @@ const docs = Object.entries(
 <style>
   .split { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
   .split__img { border-radius: var(--radius); width: 100%; aspect-ratio: 4 / 5; object-fit: cover; position: sticky; top: 100px; }
-  .award { margin: 8px 0 28px; max-width: 560px; }
-  .award img { width: 100%; height: auto; border-radius: var(--radius); }
-  .award figcaption { margin-top: 10px; font-size: .93rem; color: var(--muted); }
-  .award a { color: var(--gold-text); font-weight: 600; }
   @media (max-width: 860px) { .split { grid-template-columns: 1fr; } .split__img { position: static; } }
 </style>
