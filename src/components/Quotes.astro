@@ -1,0 +1,25 @@
+---
+import type { Testimonial } from '../data/site';
+interface Props { items: Testimonial[]; cols?: 2 | 3 }
+const { items, cols = 3 } = Astro.props;
+---
+<div class:list={['grid', cols === 2 ? 'grid--2' : 'grid--3', 'quotes']}>
+  {items.map((t) => (
+    <figure>
+      <blockquote>{t.text}</blockquote>
+      <figcaption>
+        <span class="quotes__author">{t.author}</span>
+        <span class="quotes__role">{t.role}</span>
+      </figcaption>
+    </figure>
+  ))}
+</div>
+<style>
+  .quotes { margin-top: 24px; }
+  figure { margin: 0; background: var(--white); border-radius: var(--radius); padding: 28px; border-top: 4px solid var(--gold); box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  :global(.section--white) figure { background: var(--cream); box-shadow: none; }
+  blockquote { margin: 0; font-family: var(--font-head); font-size: 1.05rem; line-height: 1.6; }
+  figcaption { margin-top: auto; padding-top: 18px; display: grid; gap: 2px; }
+  .quotes__author { font-weight: 700; color: var(--gold-text); }
+  .quotes__role { font-size: .92rem; color: var(--muted); }
+</style>

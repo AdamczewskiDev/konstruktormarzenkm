@@ -7,6 +7,7 @@ import NewsCard from '../components/NewsCard.astro';
 import PhotoGrid from '../components/PhotoGrid.astro';
 import { getPosts } from '../lib/posts';
 import { site, stats, testimonials, mailto } from '../data/site';
+import Quotes from '../components/Quotes.astro';
 import portrait from '../assets/strony/warsztaty-i-projekty-edukacyjne/karol-06-scaled.jpg';
 import workshop from '../assets/strony/strona-glowna/warsztaty-seniorzy-wloczka.jpg';
 import kids from '../assets/strony/warsztaty-i-projekty-edukacyjne/640145352_122121925965005115_4081159911199246289_n.jpg';
@@ -106,9 +107,8 @@ const docs = Object.entries(
     <div class="wrap">
       <span class="eyebrow">Opinie</span>
       <h2>Co mówią o mojej pracy</h2>
-      <div class="grid grid--3 quotes">
-        {testimonials.map((t) => <figure><blockquote>{t.text}</blockquote>{t.author && <figcaption>— {t.author}</figcaption>}</figure>)}
-      </div>
+      <Quotes items={testimonials.filter((t) => t.kind === 'osoba')} />
+      <p class="quotes-more"><a href={u('/warsztaty-i-projekty-edukacyjne/')}>Zobacz też recenzje medialne →</a></p>
     </div>
   </section>
 
@@ -150,8 +150,5 @@ const docs = Object.entries(
   @media (max-width: 960px) { .paths { grid-template-columns: 1fr; } .path img, .path__logo { aspect-ratio: 16 / 9; } }
 
   .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
-  .quotes figure { margin: 0; background: var(--white); border-radius: var(--radius); padding: 28px; border-top: 4px solid var(--gold); box-shadow: var(--shadow); display: flex; flex-direction: column; }
-  .section--white .quotes figure { background: var(--cream); box-shadow: none; }
-  .quotes blockquote { margin: 0; font-family: var(--font-head); font-size: 1.08rem; line-height: 1.6; }
-  .quotes figcaption { margin-top: auto; padding-top: 16px; font-weight: 600; color: var(--gold-text); }
+  .quotes-more { margin-top: 24px; font-weight: 600; }
 </style>
