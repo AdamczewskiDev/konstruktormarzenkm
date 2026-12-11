@@ -26,13 +26,13 @@ export const mailto = (subject: string) => `mailto:${site.email}?subject=${encod
 export const nav = [
   { href: u('/warsztaty-i-projekty-edukacyjne/'), label: 'Warsztaty' },
   { href: u('/zajecia-teatralne/'), label: 'Zajęcia' },
-  { href: u('/teatr-jednego-karola/'), label: 'Spektakle' },
+  { href: u('/teatr-jednego-karola/'), label: 'Teatr Jednego Karola' },
   { href: u('/aktualnosci/'), label: 'Aktualności' },
   { href: u('/galeria-multimedia/'), label: 'Galeria' },
   { href: u('/o-mnie/'), label: 'O mnie' },
 ];
 
-// Grupy teatralne — źródło: /zajecia-teatralne/ (stan na 2026-11-26, 6 grup).
+// Grupy teatralne — źródło: /zajecia-teatralne/ (stan na 2026-12-11, 7 grup).
 export const groups: { name: string; place: string; who: string; when: string; signup: string; open: boolean; note?: string }[] = [
   {
     name: 'Teatr „Odlot”',
@@ -88,7 +88,6 @@ export const groups: { name: string; place: string; who: string; when: string; s
     who: 'seniorzy',
     when: 'wtorki, 11:00–13:00',
     signup: 'Dla uczestników DDP w Jastkowie.',
-    note: 'Grupa funkcjonowała od września 2025 r. do października 2026 r.',
     open: false,
   },
 ];
@@ -141,8 +140,8 @@ export const testimonials: Testimonial[] = [
 ];
 
 export const stats = [
-  { value: '150+', label: 'zagranych spektakli' },
+  { value: '200+', label: 'zagranych spektakli' },
   { value: '30', label: 'premier' },
-  { value: '6', label: 'prowadzonych grup teatralnych' },
+  { value: '7', label: 'prowadzonych grup teatralnych' },
   { value: '12+', label: 'lat na scenie' },
 ];
