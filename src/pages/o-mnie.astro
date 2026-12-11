@@ -7,8 +7,8 @@ import PhotoGrid from '../components/PhotoGrid.astro';
 import heroImg from '../assets/strony/hero/karol-ramiona.jpg';
 import photo from '../assets/strony/o-mnie/karol-11-scaled.jpg';
 const docs = Object.entries(
-  import.meta.glob<{ default: ImageMetadata }>('../assets/strony/o-mnie/camscanner-*.jpg', { eager: true }),
-).sort(([a], [b]) => a.localeCompare(b)).map(([, m]) => m.default);
+  import.meta.glob<{ default: ImageMetadata }>('../assets/strony/o-mnie/{camscanner,certyfikat}-*.jpg', { eager: true }),
+).sort(([a], [b]) => Number(!a.includes("/certyfikat-")) - Number(!b.includes("/certyfikat-")) || a.localeCompare(b)).map(([, m]) => m.default);
 ---
 
 <Base title="O mnie – Karol Mazurek" description="Karol Mazurek – aktor, instruktor teatralny i reżyser. Ponad 200 spektakli, 30 premier, laureat Lubelskich Wyróżnień Kulturalnych „Żurawie” 2025. Prowadzi 7 grup teatralnych na Lubelszczyźnie.">

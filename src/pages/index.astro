@@ -15,8 +15,8 @@ import tjkLogo from '../assets/strony/strona-glowna/logo-tjk.png';
 
 const latest = (await getPosts()).slice(0, 3);
 const docs = Object.entries(
-  import.meta.glob<{ default: ImageMetadata }>('../assets/strony/o-mnie/camscanner-*.jpg', { eager: true }),
-).sort(([a], [b]) => a.localeCompare(b)).map(([, m]) => m.default);
+  import.meta.glob<{ default: ImageMetadata }>('../assets/strony/o-mnie/{camscanner,certyfikat}-*.jpg', { eager: true }),
+).sort(([a], [b]) => Number(!a.includes("/certyfikat-")) - Number(!b.includes("/certyfikat-")) || a.localeCompare(b)).map(([, m]) => m.default);
 ---
 
 <Base title={site.name}>
