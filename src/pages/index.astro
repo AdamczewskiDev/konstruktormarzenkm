@@ -8,9 +8,9 @@ import PhotoGrid from '../components/PhotoGrid.astro';
 import { getPosts } from '../lib/posts';
 import { site, stats, testimonials, mailto } from '../data/site';
 import portrait from '../assets/strony/warsztaty-i-projekty-edukacyjne/karol-06-scaled.jpg';
-import workshop from '../assets/strony/warsztaty-i-projekty-edukacyjne/karol-02-scaled.jpg';
+import workshop from '../assets/strony/strona-glowna/warsztaty-seniorzy-wloczka.jpg';
 import kids from '../assets/strony/warsztaty-i-projekty-edukacyjne/640145352_122121925965005115_4081159911199246289_n.jpg';
-import stage from '../assets/strony/teatr-jednego-karola/498311705_1279254367536834_508742345250430666_n.jpg';
+import tjkLogo from '../assets/strony/strona-glowna/logo-teatr-jednego-karola.png';
 
 const latest = (await getPosts()).slice(0, 3);
 const docs = Object.entries(
@@ -67,7 +67,7 @@ const docs = Object.entries(
           </div>
         </a>
         <a class="path" href={u('/teatr-jednego-karola/')}>
-          <Image src={stage} alt="" width={480} widths={[400, 480]} sizes="(max-width: 860px) 100vw, 360px" />
+          <div class="path__logo"><Image src={tjkLogo} alt="Logo Teatru Jednego Karola" width={300} widths={[220, 300]} sizes="220px" /></div>
           <div class="path__body">
             <span class="path__tag">Dla organizatorów wydarzeń</span>
             <h3>Spektakle – Teatr Jednego Karola</h3>
@@ -139,13 +139,15 @@ const docs = Object.entries(
   .path { background: var(--white); border-radius: var(--radius); overflow: hidden; text-decoration: none; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform .2s; }
   .path:hover { transform: translateY(-4px); }
   .path img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .path__logo { aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--white); border-bottom: 1px solid var(--sand); }
+  .path .path__logo img { aspect-ratio: auto; object-fit: contain; width: auto; height: 82%; }
   .path__body { padding: 22px 24px 28px; display: flex; flex-direction: column; flex: 1; }
   .path__body p { color: var(--muted); }
   .path__tag { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--gold-text); margin-bottom: 8px; }
   .path__more { margin-top: auto; font-weight: 600; }
   .path--main { border: 3px solid var(--gold); }
   .path--main .path__more { color: var(--black); background: var(--gold); align-self: flex-start; padding: .6em 1.2em; border-radius: 999px; }
-  @media (max-width: 960px) { .paths { grid-template-columns: 1fr; } .path img { aspect-ratio: 16 / 9; } }
+  @media (max-width: 960px) { .paths { grid-template-columns: 1fr; } .path img, .path__logo { aspect-ratio: 16 / 9; } }
 
   .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
   .quotes figure { margin: 0; background: var(--white); border-radius: var(--radius); padding: 28px; border-top: 4px solid var(--gold); box-shadow: var(--shadow); display: flex; flex-direction: column; }
